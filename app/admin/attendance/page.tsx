@@ -30,36 +30,53 @@ export default async function AdminAttendanceIndexPage() {
   if (!admin) redirect("/schedule");
 
   const now = new Date();
-  const pastCutoff = new Date(Date.now() - THIRTY_DAYS_MS);
+  const pastCutoff = new Date(now.getTime() - THIRTY_DAYS_MS);
 
-  // Show ALL non-cancelled classes — past (last 30d) and upcoming — so the
-  // admin can mark attendance at any time. Newest first.
-  const classes = await prisma.scheduledClass.findMany({
-    where: {
-      startAt: { gte: pastCutoff },
-      cancelledAt: null,
-    },
-    include: {
-      practice: { select: { name: true } },
-      trainers: { orderBy: { name: "asc" }, select: { name: true } },
-      _count: {
-        select: {
-          bookings: { where: { status: { in: ACTIVE_BOOKING_STATUSES } } },
-        },
+  // Past and upcoming are loaded SEPARATELY. One newest-first query capped at
+  // 120 used to be filled entirely by the month staff schedule ahead, so a
+  // class that started minutes ago — the one that needs marking — fell off
+  // the end and vanished.
+  const include = {
+    practice: { select: { name: true } },
+    trainers: { orderBy: { name: "asc" as const }, select: { name: true } },
+    _count: {
+      select: {
+        bookings: { where: { status: { in: ACTIVE_BOOKING_STATUSES } } },
       },
     },
-    orderBy: { startAt: "desc" },
-    take: 120,
-  });
-
-  const byClass = await Promise.all(
-    classes.map(async (c) => {
-      const unmarked = await prisma.booking.count({
-        where: { scheduledClassId: c.id, status: { in: UNMARKED_STATUSES } },
-      });
-      return { ...c, unmarked };
+  };
+  const [past, upcoming] = await Promise.all([
+    prisma.scheduledClass.findMany({
+      where: { startAt: { gte: pastCutoff, lte: now }, cancelledAt: null },
+      include,
+      orderBy: { startAt: "desc" },
+      take: 150,
     }),
+    prisma.scheduledClass.findMany({
+      where: { startAt: { gt: now }, cancelledAt: null },
+      include,
+      orderBy: { startAt: "asc" },
+      take: 150,
+    }),
+  ]);
+  const classes = [...past, ...upcoming];
+
+  // One grouped count instead of a query per class.
+  const unmarkedGroups = await prisma.booking.groupBy({
+    by: ["scheduledClassId"],
+    where: {
+      scheduledClassId: { in: classes.map((c) => c.id) },
+      status: { in: UNMARKED_STATUSES },
+    },
+    _count: { _all: true },
+  });
+  const unmarkedByClass = new Map(
+    unmarkedGroups.map((g) => [g.scheduledClassId, g._count._all]),
   );
+  const byClass = classes.map((c) => ({
+    ...c,
+    unmarked: unmarkedByClass.get(c.id) ?? 0,
+  }));
 
   const rows: AttendanceClassRow[] = byClass.map((c) => ({
     id: c.id,
@@ -100,7 +117,8 @@ export default async function AdminAttendanceIndexPage() {
       </div>
 
       <p className="mb-5 text-sm text-[color:var(--brand-purple)]/70">
-        Всички класове — маркирай присъствия по всяко време.
+        Класът минава в „Минали“ в момента, в който започне — оттам се
+        отбелязват присъствията.
       </p>
 
       <AttendanceClassList rows={rows} nowISO={now.toISOString()} />
