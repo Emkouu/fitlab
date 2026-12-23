@@ -344,4 +344,53 @@ describe("classFormSchema", () => {
       }
     });
   });
+
+  describe("one-off events", () => {
+    const event = {
+      date: dayAfterTomorrow,
+      time: "19:00",
+      duration: "60",
+      practiceId: "",
+      trainerIds: [] as string[],
+      capacity: 20,
+      isCustomEvent: true,
+      customTitle: "Balkan Fitness Dance",
+      guestTrainerName: "Ния Лалева",
+      priceEur: "0",
+    };
+    const failingPaths = (input: unknown) => {
+      const r = classFormSchema.safeParse(input);
+      return r.success ? [] : r.error.issues.map((i) => i.path.join("."));
+    };
+
+    it("needs neither a practice nor a studio trainer", () => {
+      expect(failingPaths(event)).toEqual([]);
+    });
+
+    it("needs a title that is not just spaces", () => {
+      expect(failingPaths({ ...event, customTitle: "   " })).toEqual(["customTitle"]);
+    });
+
+    it("needs someone to lead it — a guest or a studio trainer", () => {
+      expect(failingPaths({ ...event, guestTrainerName: "" })).toEqual([
+        "guestTrainerName",
+      ]);
+      expect(
+        failingPaths({ ...event, guestTrainerName: "", trainerIds: ["t1"] }),
+      ).toEqual([]);
+    });
+
+    it("allows at most two instructors, the guest included", () => {
+      expect(failingPaths({ ...event, trainerIds: ["t1", "t2"] })).toEqual([
+        "guestTrainerName",
+      ]);
+    });
+
+    it("still requires a practice and a trainer for an ordinary class", () => {
+      expect(failingPaths({ ...event, isCustomEvent: false })).toEqual([
+        "practiceId",
+        "trainerIds",
+      ]);
+    });
+  });
 });

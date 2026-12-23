@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { formatEurMinor, formatSofiaDay, formatSofiaTime } from "@/lib/format";
 import { depositAmountMinor, hasDepositFor } from "@/lib/deposit";
-import { classPriceMinor } from "@/lib/pricing";
+import { classPriceLabel, classPriceMinor } from "@/lib/pricing";
 import {
   CLASS_FEE_METHODS,
   CLASS_FEE_METHOD_LABEL,
@@ -97,6 +97,11 @@ export function BookingModal({
   const childReady =
     !isChildrenClass || childBookingSchema.safeParse(childInput).success;
 
+  // A donation class has no fee to settle, so there is no method to pick: what
+  // the client leaves in the box is cash.
+  const priceMinor = classPriceMinor(row?.practice, row?.studio);
+  const isDonation = priceMinor === 0;
+
   // What this class asks for: the studio setting unless the class overrides it.
   const depositRequired = depositAmountMinor(row, row?.studio);
   const hasDeposit = hasDepositFor(userBalance, depositRequired);
@@ -109,14 +114,17 @@ export function BookingModal({
   const canBookAsFirstVisit = !hasDeposit && isFirstTimeVisitor;
   // Whichever path is active, we still ask how the class fee will be settled —
   // staff need an answer in Attendance, and it keeps the trainer report honest.
-  const needsMethod = hasDeposit || (canBookAsFirstVisit && firstVisit);
+  const needsMethod =
+    !isDonation && (hasDeposit || (canBookAsFirstVisit && firstVisit));
 
   // Open / close the dialog imperatively in response to the row prop.
   useEffect(() => {
     const d = dialogRef.current;
     if (!d) return;
     if (row && !d.open) {
-      setMethod("");
+      setMethod(
+        classPriceMinor(row.practice, row.studio) === 0 ? "cash" : "",
+      );
       setTermsAccepted(false);
       setFirstVisit(false);
       setChildName("");
@@ -263,13 +271,14 @@ export function BookingModal({
                   title="Цена на тренировката"
                   trailing={
                     <span className="font-display text-sm font-bold text-[color:var(--brand-magenta)]">
-                      {formatEurMinor(classPriceMinor(row.practice, row.studio))}
+                      {classPriceLabel(priceMinor)}
                     </span>
                   }
                 >
                   <p className="text-[13px] leading-relaxed text-[color:var(--brand-purple)]/80">
-                    Крайна цена за едно посещение, с включени всички данъци.
-                    Заплаща се на място в студиото.
+                    {isDonation
+                      ? "Благотворителна тренировка: оставяш колкото прецениш, на място в студиото."
+                      : "Крайна цена за едно посещение, с включени всички данъци. Заплаща се на място в студиото."}
                   </p>
                 </Section>
 
@@ -797,8 +806,9 @@ function SuccessState({
         )}
       </p>
       <p className="mt-1 text-[12px] text-[color:var(--brand-purple)]/55">
-        Депозитът ти остава по профила. Таксата за тренировката се плаща на
-        място.
+        {classPriceMinor(row.practice, row.studio) === 0
+          ? "Дарението оставяш на място в студиото."
+          : "Депозитът ти остава по профила. Таксата за тренировката се плаща на място."}
       </p>
     </div>
   );

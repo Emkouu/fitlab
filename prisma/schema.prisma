@@ -125,6 +125,9 @@ model Practice {
   /// Children's class („Детска йога"…). Booking one asks the parent for the
   /// child's name and who takes the child home — see lib/booking/child.ts.
   isForChildren Boolean @default(false)
+  /// Carries the title and price of a one-off event rather than a practice the
+  /// studio offers. Always created archived — see lib/schedule/customEvent.ts.
+  isCustomEvent Boolean @default(false)
   /// Set when the studio stops offering the practice. An archived practice
   /// disappears from every public screen and from the admin pickers, but its
   /// past classes, bookings and deposit history stay intact — which is why
@@ -140,6 +143,9 @@ model Trainer {
   name     String
   photoUrl String?
   bio      String?
+  /// Guest instructor of a one-off event, not one of the studio's trainers.
+  /// Always created archived — see lib/schedule/customEvent.ts.
+  isGuest  Boolean @default(false)
   /// Set when the trainer leaves the studio. Hidden from the public trainer
   /// directory and the admin pickers; still named on the past classes they
   /// taught, so attendance and the trainer report keep their history.

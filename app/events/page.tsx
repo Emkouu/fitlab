@@ -8,6 +8,7 @@ import {
   formatEurMinor,
 } from "@/lib/format";
 import { depositAmountMinor } from "@/lib/deposit";
+import { classPriceLabel, classPriceMinor } from "@/lib/pricing";
 import { Heartbeat } from "@/app/_components/Heartbeat";
 
 export const dynamic = "force-dynamic";
@@ -35,9 +36,13 @@ export default async function EventsPage() {
     },
     orderBy: { startAt: "asc" },
     include: {
-      practice: { select: { name: true, description: true } },
+      practice: {
+        select: { name: true, description: true, priceMinor: true },
+      },
       trainers: { orderBy: { name: "asc" }, select: { name: true } },
-      studio: { select: { name: true, defaultDeposit: true } },
+      studio: {
+        select: { name: true, defaultDeposit: true, defaultClassPrice: true },
+      },
       _count: {
         select: { bookings: { where: { status: { in: ACTIVE_STATUSES } } } },
       },
@@ -99,9 +104,13 @@ type EventRow = {
   imageUrl: string | null;
   /** Per-event deposit override; NULL inherits the studio setting. */
   depositAmount: number | null;
-  practice: { name: string; description: string | null };
+  practice: {
+    name: string;
+    description: string | null;
+    priceMinor: number | null;
+  };
   trainers: { name: string }[];
-  studio: { name: string; defaultDeposit: number };
+  studio: { name: string; defaultDeposit: number; defaultClassPrice: number };
   _count: { bookings: number };
 };
 
@@ -137,6 +146,10 @@ function EventCard({ event }: { event: EventRow }) {
         <p className="text-sm text-[color:var(--brand-purple)]/75">
           {event.trainers.map((t) => t.name).join(" & ") || "—"} ·{" "}
           {event.studio.name}
+        </p>
+
+        <p className="mt-2 font-display text-sm font-bold text-[color:var(--brand-magenta)]">
+          Цена: {classPriceLabel(classPriceMinor(event.practice, event.studio))}
         </p>
 
         {event.eventNotes && (

@@ -9,7 +9,7 @@ import {
   formatEurMinor,
 } from "@/lib/format";
 import { depositAmountMinor } from "@/lib/deposit";
-import { classPriceMinor } from "@/lib/pricing";
+import { classPriceLabel, classPriceMinor } from "@/lib/pricing";
 import { siteOrigin } from "@/lib/legal/company";
 
 
@@ -111,7 +111,7 @@ export async function sendBookingConfirmationEmail(
     // web address, the final price of the service, and a link to the printable
     // copy of this receipt.
     siteUrl: siteOrigin(),
-    classPriceText: formatEurMinor(classPriceMinor(cls.practice, cls.studio)),
+    classPriceText: classPriceLabel(classPriceMinor(cls.practice, cls.studio)),
     receiptUrl: `${siteOrigin()}/receipt/${booking.id}`,
     cardMask: booking.payment?.ecommCardMask ?? null,
   });

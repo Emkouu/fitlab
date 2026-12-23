@@ -11,7 +11,7 @@ import {
   formatSofiaTime,
 } from "@/lib/format";
 import { ACQUIRER, COMPANY, siteOrigin } from "@/lib/legal/company";
-import { classPriceMinor } from "@/lib/pricing";
+import { classPriceLabel, classPriceMinor } from "@/lib/pricing";
 import { PrintButton } from "./_components/PrintButton";
 
 export const metadata = {
@@ -179,7 +179,7 @@ export default async function ReceiptPage({
         <p className="mt-5 rounded-2xl bg-[color:var(--brand-pink-soft)]/50 px-4 py-3 text-[12px] leading-relaxed text-[color:var(--brand-purple)]/80">
           Депозитът е <strong>еднократен</strong> и остава по профила ти за
           следващи резервации. Цената на самата тренировка е{" "}
-          <strong>{formatEurMinor(classPrice)}</strong> и се заплаща на място.
+          <strong>{classPriceLabel(classPrice)}</strong> и се заплаща на място.
           Всички суми са крайни и в евро (EUR).
         </p>
 

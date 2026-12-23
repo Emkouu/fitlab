@@ -28,8 +28,10 @@ export default async function AdminScheduleEditPage({ params }: EditPageProps) {
   const scheduledClass = await prisma.scheduledClass.findUnique({
     where: { id: classId },
     include: {
-      practice: { select: { id: true, name: true } },
-      trainers: { select: { id: true, name: true } },
+      practice: {
+        select: { id: true, name: true, priceMinor: true, isCustomEvent: true },
+      },
+      trainers: { select: { id: true, name: true, isGuest: true } },
     },
   });
 
@@ -56,6 +58,13 @@ export default async function AdminScheduleEditPage({ params }: EditPageProps) {
     }),
   ]);
 
+  // A one-off event is edited through its own fields: its hidden practice and
+  // guest never appear among the studio's practices and trainers.
+  const { isCustomEvent } = scheduledClass.practice;
+  const guest = isCustomEvent
+    ? scheduledClass.trainers.find((t) => t.isGuest)
+    : undefined;
+
   // ─── Transform class data to ClassFormInput format ───────────────────────
   const initialData: ClassFormInput & { id: string } = {
     id: scheduledClass.id,
@@ -74,8 +83,17 @@ export default async function AdminScheduleEditPage({ params }: EditPageProps) {
       | "90"
       | "100"
       | "120",
-    practiceId: scheduledClass.practiceId,
-    trainerIds: scheduledClass.trainers.map((t) => t.id),
+    practiceId: isCustomEvent ? "" : scheduledClass.practiceId,
+    trainerIds: scheduledClass.trainers
+      .filter((t) => t.id !== guest?.id)
+      .map((t) => t.id),
+    isCustomEvent,
+    customTitle: isCustomEvent ? scheduledClass.practice.name : "",
+    guestTrainerName: guest?.name ?? "",
+    priceEur:
+      isCustomEvent && scheduledClass.practice.priceMinor !== null
+        ? (scheduledClass.practice.priceMinor / 100).toFixed(2)
+        : "",
     capacity: scheduledClass.capacity,
     // Cents → EUR string ("20.00"). Empty when the class has no override, so
     // the form shows it inheriting the studio setting.
@@ -115,8 +133,10 @@ export default async function AdminScheduleEditPage({ params }: EditPageProps) {
 
       <ClassFormPage
         mode="edit"
-        practices={practices}
-        trainers={trainers}
+        practices={practices.filter(
+          (p) => !isCustomEvent || p.id !== scheduledClass.practiceId,
+        )}
+        trainers={trainers.filter((t) => t.id !== guest?.id)}
         initialData={initialData}
       />
     </main>

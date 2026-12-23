@@ -1,6 +1,6 @@
 import { BookButton } from "./BookButton";
-import { formatEurMinor, formatSofiaTime } from "@/lib/format";
-import { classPriceMinor } from "@/lib/pricing";
+import { formatSofiaTime } from "@/lib/format";
+import { classPriceLabel, classPriceMinor } from "@/lib/pricing";
 
 /**
  * Shared class card used by both the agenda list and the week column view.
@@ -116,7 +116,7 @@ export function ClassCard({
             {/* Final price of the visit — the acquirer requires the end price of
                 the service to be stated where the service is offered. */}
             <div className="mt-1 font-display text-[11px] font-bold text-[color:var(--brand-purple)]/70">
-              {formatEurMinor(classPriceMinor(row.practice, row.studio))}
+              {classPriceLabel(classPriceMinor(row.practice, row.studio))}
             </div>
           </div>
 
@@ -165,7 +165,7 @@ export function ClassCard({
         {row.eventNotes && (
           <div className="flex items-stretch border-t border-[color:var(--brand-pink)]/40 bg-[color:var(--brand-pink-soft)]">
             <span aria-hidden className="w-[3px] shrink-0 bg-[color:var(--brand-magenta)]" />
-            <p className="px-4 py-2.5 text-[12px] leading-snug text-[color:var(--brand-purple)]">
+            <p className="line-clamp-3 whitespace-pre-line px-4 py-2.5 text-[12px] leading-snug text-[color:var(--brand-purple)]">
               {row.eventNotes}
             </p>
           </div>

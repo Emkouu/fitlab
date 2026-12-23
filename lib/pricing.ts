@@ -20,6 +20,8 @@
  * All amounts are EUR minor units (cents), matching `ScheduledClass.depositAmount`.
  */
 
+import { formatEurMinor } from "@/lib/format";
+
 /** €10.00 — the standard price of one group class. */
 export const FALLBACK_CLASS_PRICE_MINOR = 1000;
 
@@ -43,6 +45,14 @@ export function classPriceMinor(
   if (isUsableAmount(fromStudio)) return fromStudio;
 
   return FALLBACK_CLASS_PRICE_MINOR;
+}
+
+/**
+ * A price as the client reads it. A 0 is a donation class — the client leaves
+ * what they choose in the box — so „0,00 €" would say the wrong thing.
+ */
+export function classPriceLabel(minor: number): string {
+  return minor === 0 ? "Свободно дарение" : formatEurMinor(minor);
 }
 
 function isUsableAmount(v: number | null | undefined): v is number {

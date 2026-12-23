@@ -25,11 +25,27 @@ export const classFormSchema = z
       .string()
       .regex(/^\d{2}:\d{2}$/, "Time must be in HH:mm format (00:00–23:59)"),
     duration: z.enum(["45", "55", "60", "70", "80", "90", "100", "120"]),
-    practiceId: z.string().nonempty("Practice is required"),
-    trainerIds: z
-      .array(z.string())
-      .min(1, "At least one trainer is required")
-      .max(2, "Maximum two trainers allowed"),
+    /** Required unless `isCustomEvent` — checked in superRefine below. */
+    practiceId: z.string(),
+    trainerIds: z.array(z.string()).max(2, "Maximum two trainers allowed"),
+    /** One-off event outside the studio's practices: it brings its own title,
+     *  price and (usually) a guest instructor. See lib/schedule/customEvent.ts. */
+    isCustomEvent: z.boolean().optional(),
+    customTitle: z
+      .string()
+      .trim()
+      .max(80, "Името е твърде дълго (макс. 80 знака).")
+      .optional(),
+    guestTrainerName: z
+      .string()
+      .trim()
+      .max(80, "Името е твърде дълго (макс. 80 знака).")
+      .optional(),
+    /** Empty = the studio's class price; "0" = a donation of the guest's choice. */
+    priceEur: z
+      .string()
+      .regex(/^(\d+(\.\d{2})?)?$/, "Въведи сума като 12 или 12.50, или остави празно.")
+      .optional(),
     capacity: z
       .number()
       .int("Capacity must be a whole number")
@@ -64,6 +80,25 @@ export const classFormSchema = z
       .optional(),
   })
   .superRefine((value, ctx) => {
+    const issue = (path: string, message: string) =>
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message });
+
+    if (value.isCustomEvent) {
+      if (!value.customTitle) issue("customTitle", "Въведи име на събитието.");
+      const instructors =
+        value.trainerIds.length + (value.guestTrainerName ? 1 : 0);
+      if (instructors === 0) {
+        issue("guestTrainerName", "Въведи гост инструктор или избери треньор.");
+      } else if (instructors > 2) {
+        issue("guestTrainerName", "Най-много двама водещи.");
+      }
+    } else {
+      if (!value.practiceId) issue("practiceId", "Practice is required");
+      if (value.trainerIds.length === 0) {
+        issue("trainerIds", "At least one trainer is required");
+      }
+    }
+
     // Only meaningful if time has the expected shape; the field-level regex
     // will already raise its own error otherwise.
     if (!/^\d{2}:\d{2}$/.test(value.time)) return;

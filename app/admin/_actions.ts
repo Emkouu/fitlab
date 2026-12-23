@@ -34,6 +34,11 @@ import {
   studioDepositAmountMinor,
 } from "@/lib/payments/depositLedger";
 import { ACTIVE_BOOKING_STATUSES, cancelBooking } from "@/lib/booking";
+import {
+  CustomEventError,
+  resolveCustomPractice,
+  resolveGuestTrainer,
+} from "@/lib/schedule/customEvent";
 import { notifyWaitlist } from "@/lib/notifications/notifyWaitlist";
 import { notifyClassCancelled } from "@/lib/notifications/notifyClassCancelled";
 import { notifyBookingCancelled } from "@/lib/notifications/notifyBookingCancelled";
@@ -90,6 +95,27 @@ function parseDepositOverride(depositEur: string | undefined): number | null {
   if (!raw) return null;
   const cents = Math.round(parseFloat(raw) * 100);
   return Number.isFinite(cents) && cents >= 0 ? cents : null;
+}
+
+/** The practice and trainers a class form points at — picked from the lists, or
+ *  for a one-off event resolved from its title and guest instructor. */
+async function resolveClassLinks(
+  tx: Prisma.TransactionClient,
+  input: ClassFormInput,
+): Promise<{ practiceId: string; trainerIds: string[] }> {
+  if (!input.isCustomEvent) {
+    return { practiceId: input.practiceId, trainerIds: input.trainerIds };
+  }
+  const practiceId = await resolveCustomPractice(tx, {
+    title: input.customTitle ?? "",
+    priceMinor: parseDepositOverride(input.priceEur),
+    classId: input.classId || undefined,
+  });
+  const trainerIds = [...input.trainerIds];
+  if (input.guestTrainerName) {
+    trainerIds.push(await resolveGuestTrainer(tx, input.guestTrainerName));
+  }
+  return { practiceId, trainerIds: [...new Set(trainerIds)] };
 }
 
 const MAX_RECURRENCE_CLASSES = 50;
@@ -451,6 +477,11 @@ export async function upsertClassAction(
     // setting from Админ → Настройки (see lib/deposit.ts).
     const depositAmount = parseDepositOverride(validatedInput.depositEur);
 
+    // A one-off event is by definition a special one: that is what lists it on
+    // „Събития" and lets it be booked beyond the 7-day window.
+    const isSpecialEvent =
+      validatedInput.isSpecialEvent || validatedInput.isCustomEvent === true;
+
     // ─── Determine create vs update ──────────────────────────────────────
     const isCreate = !validatedInput.classId || validatedInput.classId === "";
 
@@ -496,15 +527,19 @@ export async function upsertClassAction(
       const earliest = new Date(Date.now() + 30 * 60 * 1000);
 
       const created = await prisma.$transaction(async (tx) => {
+        const { practiceId, trainerIds } = await resolveClassLinks(
+          tx,
+          validatedInput,
+        );
         const practice = await tx.practice.findUnique({
-          where: { id: validatedInput.practiceId },
+          where: { id: practiceId },
         });
         if (!practice) throw new Error("PRACTICE_NOT_FOUND");
 
         const trainers = await tx.trainer.findMany({
-          where: { id: { in: validatedInput.trainerIds } },
+          where: { id: { in: trainerIds } },
         });
-        if (trainers.length !== validatedInput.trainerIds.length) {
+        if (trainers.length !== trainerIds.length) {
           throw new Error("TRAINER_NOT_FOUND");
         }
 
@@ -529,13 +564,13 @@ export async function upsertClassAction(
               durationMinutes: parseInt(validatedInput.duration, 10),
               capacity: validatedInput.capacity,
               depositAmount,
-              isSpecialEvent: validatedInput.isSpecialEvent,
+              isSpecialEvent,
               eventNotes: validatedInput.eventNotes || null,
               imageUrl: validatedInput.imageUrl || null,
-              practiceId: validatedInput.practiceId,
+              practiceId,
               studioId: studio.id,
               trainers: {
-                connect: validatedInput.trainerIds.map((id) => ({ id })),
+                connect: trainerIds.map((id) => ({ id })),
               },
             },
           });
@@ -562,9 +597,14 @@ export async function upsertClassAction(
 
     // ─── Transaction: upsert class + update trainers ─────────────────────
     const result = await prisma.$transaction(async (tx) => {
+      const { practiceId, trainerIds } = await resolveClassLinks(
+        tx,
+        validatedInput,
+      );
+
       // 1. Verify practice exists
       const practice = await tx.practice.findUnique({
-        where: { id: validatedInput.practiceId },
+        where: { id: practiceId },
       });
       if (!practice) {
         throw new Error("PRACTICE_NOT_FOUND");
@@ -572,9 +612,9 @@ export async function upsertClassAction(
 
       // 2. Verify all trainers exist
       const trainers = await tx.trainer.findMany({
-        where: { id: { in: validatedInput.trainerIds } },
+        where: { id: { in: trainerIds } },
       });
-      if (trainers.length !== validatedInput.trainerIds.length) {
+      if (trainers.length !== trainerIds.length) {
         throw new Error("TRAINER_NOT_FOUND");
       }
 
@@ -596,13 +636,13 @@ export async function upsertClassAction(
           durationMinutes: parseInt(validatedInput.duration, 10),
           capacity: validatedInput.capacity,
           depositAmount,
-          isSpecialEvent: validatedInput.isSpecialEvent,
+          isSpecialEvent,
           eventNotes: validatedInput.eventNotes || null,
           imageUrl: validatedInput.imageUrl || null,
-          practiceId: validatedInput.practiceId,
+          practiceId,
           studioId: studio.id, // Use actual studio ID from lookup
           trainers: {
-            connect: validatedInput.trainerIds.map((id) => ({ id })),
+            connect: trainerIds.map((id) => ({ id })),
           },
         },
         update: {
@@ -610,12 +650,12 @@ export async function upsertClassAction(
           durationMinutes: parseInt(validatedInput.duration, 10),
           capacity: validatedInput.capacity,
           depositAmount,
-          isSpecialEvent: validatedInput.isSpecialEvent,
+          isSpecialEvent,
           eventNotes: validatedInput.eventNotes || null,
           imageUrl: validatedInput.imageUrl || null,
-          practice: { connect: { id: validatedInput.practiceId } },
+          practice: { connect: { id: practiceId } },
           trainers: {
-            set: validatedInput.trainerIds.map((id) => ({ id })),
+            set: trainerIds.map((id) => ({ id })),
           },
         },
       });
@@ -630,6 +670,9 @@ export async function upsertClassAction(
       message: isCreate ? "Класът е създаден успешно." : "Класът е обновен успешно.",
     };
   } catch (error) {
+    if (error instanceof CustomEventError) {
+      return { ok: false, reason: "validation_failed", message: error.message };
+    }
     console.error("[upsertClass] Error upserting class:", error);
 
     // ─── Map specific errors ────────────────────────────────────────────

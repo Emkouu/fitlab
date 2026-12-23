@@ -105,6 +105,10 @@ export function ClassForm({
         duration: "60",
         practiceId: "",
         trainerIds: [],
+        isCustomEvent: false,
+        customTitle: "",
+        guestTrainerName: "",
+        priceEur: "",
         capacity: 15,
         depositEur: "",
         isSpecialEvent: false,
@@ -125,6 +129,10 @@ export function ClassForm({
       duration: initialData.duration,
       practiceId: initialData.practiceId,
       trainerIds: initialData.trainerIds,
+      isCustomEvent: initialData.isCustomEvent,
+      customTitle: initialData.customTitle,
+      guestTrainerName: initialData.guestTrainerName,
+      priceEur: initialData.priceEur,
       capacity: initialData.capacity,
       depositEur: initialData.depositEur,
       isSpecialEvent: initialData.isSpecialEvent,
@@ -139,16 +147,15 @@ export function ClassForm({
     watch,
     formState: { errors },
     reset,
+    setValue,
   }: any = useForm({
     resolver: zodResolver(classFormSchema),
-    defaultValues: {
-      ...getDefaultValues(),
-      isSpecialEvent: false,
-    },
+    defaultValues: getDefaultValues(),
     mode: "onChange",
   });
 
-  const watchIsSpecialEvent = watch("isSpecialEvent");
+  const watchIsCustomEvent = watch("isCustomEvent");
+  const watchIsSpecialEvent = watch("isSpecialEvent") || watchIsCustomEvent;
   const watchTrainerIds = watch("trainerIds");
   const watchDate = watch("date");
 
@@ -310,43 +317,175 @@ export function ClassForm({
         )}
       </div>
 
-      {/* Practice Field */}
-      <div>
-        <label className="block text-sm font-semibold text-[color:var(--brand-ink)]">
-          Практика
-          <span className="text-[color:var(--brand-magenta)]">*</span>
-        </label>
+      {/* One-off event outside the studio's practices */}
+      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[color:var(--brand-purple)]/20 p-3">
         <Controller
-          name="practiceId"
+          name="isCustomEvent"
           control={control}
           render={({ field }) => (
-            <select
-              {...field}
-              className="mt-2 w-full rounded-lg border border-[color:var(--brand-purple)]/20 px-3 py-2.5 text-sm font-medium text-[color:var(--brand-ink)] transition-all focus:border-[color:var(--brand-magenta)] focus:outline-none focus:ring-1 focus:ring-[color:var(--brand-magenta)]/30"
+            <input
+              type="checkbox"
+              checked={field.value ?? false}
+              onChange={(e) => {
+                field.onChange(e.target.checked);
+                // One-off means special: that is what lists it on „Събития".
+                if (e.target.checked) setValue("isSpecialEvent", true);
+              }}
+              className="mt-0.5 h-4 w-4 rounded border-[color:var(--brand-purple)]/30 accent-[color:var(--brand-magenta)]"
               disabled={isSubmitting || isLoading}
-            >
-              <option value="">Избери практика</option>
-              {practices.map((practice) => (
-                <option key={practice.id} value={practice.id}>
-                  {practice.name}
-                </option>
-              ))}
-            </select>
+            />
           )}
         />
-        {errors.practiceId && (
-          <p className="mt-1 text-xs text-red-600">
-            {errors.practiceId.message}
-          </p>
-        )}
-      </div>
+        <span>
+          <span className="block text-sm font-semibold text-[color:var(--brand-ink)]">
+            Събитие извън практиките
+          </span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-[color:var(--brand-purple)]/65">
+            Със собствено име, цена и гост инструктор. Излиза в „Събития“.
+          </span>
+        </span>
+      </label>
+
+      {watchIsCustomEvent ? (
+        <div className="space-y-4 rounded-lg bg-[color:var(--brand-pink-soft)]/50 p-3">
+          <div>
+            <label
+              htmlFor="customTitle"
+              className="block text-sm font-semibold text-[color:var(--brand-ink)]"
+            >
+              Име на събитието
+              <span className="text-[color:var(--brand-magenta)]">*</span>
+            </label>
+            <Controller
+              name="customTitle"
+              control={control}
+              render={({ field }) => (
+                <input
+                  {...field}
+                  id="customTitle"
+                  type="text"
+                  value={field.value ?? ""}
+                  placeholder="напр. Balkan Fitness Dance"
+                  className="mt-2 w-full rounded-lg border border-[color:var(--brand-purple)]/20 bg-white px-3 py-2.5 text-sm font-medium text-[color:var(--brand-ink)] placeholder-[color:var(--brand-purple)]/40 transition-all focus:border-[color:var(--brand-magenta)] focus:outline-none focus:ring-1 focus:ring-[color:var(--brand-magenta)]/30"
+                  disabled={isSubmitting || isLoading}
+                />
+              )}
+            />
+            <p className="mt-1 text-xs leading-relaxed text-[color:var(--brand-purple)]/65">
+              Така ще се вижда в графика, в „Събития“ и в имейлите.
+            </p>
+            {errors.customTitle && (
+              <p className="mt-1 text-xs text-red-600">
+                {errors.customTitle.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="guestTrainerName"
+              className="block text-sm font-semibold text-[color:var(--brand-ink)]"
+            >
+              Гост инструктор
+            </label>
+            <Controller
+              name="guestTrainerName"
+              control={control}
+              render={({ field }) => (
+                <input
+                  {...field}
+                  id="guestTrainerName"
+                  type="text"
+                  value={field.value ?? ""}
+                  placeholder="напр. Ния Лалева"
+                  className="mt-2 w-full rounded-lg border border-[color:var(--brand-purple)]/20 bg-white px-3 py-2.5 text-sm font-medium text-[color:var(--brand-ink)] placeholder-[color:var(--brand-purple)]/40 transition-all focus:border-[color:var(--brand-magenta)] focus:outline-none focus:ring-1 focus:ring-[color:var(--brand-magenta)]/30"
+                  disabled={isSubmitting || isLoading}
+                />
+              )}
+            />
+            <p className="mt-1 text-xs leading-relaxed text-[color:var(--brand-purple)]/65">
+              Не се добавя към треньорите на студиото.
+            </p>
+            {errors.guestTrainerName && (
+              <p className="mt-1 text-xs text-red-600">
+                {errors.guestTrainerName.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="priceEur"
+              className="block text-sm font-semibold text-[color:var(--brand-ink)]"
+            >
+              Цена (€)
+            </label>
+            <Controller
+              name="priceEur"
+              control={control}
+              render={({ field }) => (
+                <input
+                  {...field}
+                  id="priceEur"
+                  type="text"
+                  inputMode="decimal"
+                  value={field.value ?? ""}
+                  placeholder="по подразбиране"
+                  className="mt-2 w-full rounded-lg border border-[color:var(--brand-purple)]/20 bg-white px-3 py-2.5 text-sm font-medium text-[color:var(--brand-ink)] placeholder-[color:var(--brand-purple)]/40 transition-all focus:border-[color:var(--brand-magenta)] focus:outline-none focus:ring-1 focus:ring-[color:var(--brand-magenta)]/30"
+                  disabled={isSubmitting || isLoading}
+                />
+              )}
+            />
+            <p className="mt-1 text-xs leading-relaxed text-[color:var(--brand-purple)]/65">
+              Празно – обичайната цена. 0 – „Свободно дарение“.
+            </p>
+            {errors.priceEur && (
+              <p className="mt-1 text-xs text-red-600">
+                {errors.priceEur.message}
+              </p>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div>
+          <label className="block text-sm font-semibold text-[color:var(--brand-ink)]">
+            Практика
+            <span className="text-[color:var(--brand-magenta)]">*</span>
+          </label>
+          <Controller
+            name="practiceId"
+            control={control}
+            render={({ field }) => (
+              <select
+                {...field}
+                className="mt-2 w-full rounded-lg border border-[color:var(--brand-purple)]/20 px-3 py-2.5 text-sm font-medium text-[color:var(--brand-ink)] transition-all focus:border-[color:var(--brand-magenta)] focus:outline-none focus:ring-1 focus:ring-[color:var(--brand-magenta)]/30"
+                disabled={isSubmitting || isLoading}
+              >
+                <option value="">Избери практика</option>
+                {practices.map((practice) => (
+                  <option key={practice.id} value={practice.id}>
+                    {practice.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          />
+          {errors.practiceId && (
+            <p className="mt-1 text-xs text-red-600">
+              {errors.practiceId.message}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Trainers Field (Multi-select with checkboxes) */}
       <div>
         <div className="flex items-center gap-2">
           <label className="block text-sm font-semibold text-[color:var(--brand-ink)]">
-            Треньори
-            <span className="text-[color:var(--brand-magenta)]">*</span>
+            {watchIsCustomEvent ? "Треньори на студиото" : "Треньори"}
+            {!watchIsCustomEvent && (
+              <span className="text-[color:var(--brand-magenta)]">*</span>
+            )}
           </label>
           <span className="inline-flex items-center rounded-full bg-[color:var(--brand-purple)]/10 px-2 py-1 text-xs font-semibold text-[color:var(--brand-purple)]">
             {watchTrainerIds.length}/2
@@ -577,9 +716,9 @@ export function ClassForm({
               <input
                 {...field}
                 type="checkbox"
-                checked={field.value}
+                checked={field.value || watchIsCustomEvent}
                 className="h-4 w-4 rounded border-[color:var(--brand-purple)]/30 accent-[color:var(--brand-magenta)]"
-                disabled={isSubmitting || isLoading}
+                disabled={isSubmitting || isLoading || watchIsCustomEvent}
               />
             )}
           />

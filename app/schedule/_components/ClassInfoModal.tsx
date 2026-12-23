@@ -164,7 +164,7 @@ function Body({
         {row.eventNotes && (
           <div className="mt-5 flex items-stretch overflow-hidden rounded-2xl border border-[color:var(--brand-pink)]/40 bg-[color:var(--brand-pink-soft)]">
             <span aria-hidden className="w-[3px] shrink-0 bg-[color:var(--brand-magenta)]" />
-            <p className="px-4 py-3 text-[13px] leading-snug text-[color:var(--brand-purple)]">
+            <p className="whitespace-pre-line px-4 py-3 text-[13px] leading-snug text-[color:var(--brand-purple)]">
               {row.eventNotes}
             </p>
           </div>

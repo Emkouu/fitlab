@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { FALLBACK_CLASS_PRICE_MINOR, classPriceMinor } from "./pricing";
+import {
+  FALLBACK_CLASS_PRICE_MINOR,
+  classPriceLabel,
+  classPriceMinor,
+} from "./pricing";
 
 describe("classPriceMinor", () => {
   it("prefers the practice override", () => {
@@ -28,5 +32,15 @@ describe("classPriceMinor", () => {
     expect(classPriceMinor({ priceMinor: -1 }, { defaultClassPrice: -1 })).toBe(
       FALLBACK_CLASS_PRICE_MINOR,
     );
+  });
+});
+
+describe("classPriceLabel", () => {
+  it("shows an ordinary price as money", () => {
+    expect(classPriceLabel(1250)).toContain("12,50");
+  });
+
+  it("shows a 0 as a donation, never as a zero amount", () => {
+    expect(classPriceLabel(0)).toBe("Свободно дарение");
   });
 });
