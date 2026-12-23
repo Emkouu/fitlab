@@ -79,8 +79,8 @@ export async function sendTrainerClassReminder(
   const spotsLeft = Math.max(0, cls.capacity - enrolled);
   const subject =
     type === "24h"
-      ? `Утре водиш ${cls.practice.name} в ${timeText} ч. — ${enrolled} записани`
-      : `До 2 часа: ${cls.practice.name} в ${timeText} ч. — ${enrolled} записани`;
+      ? `Утре водиш ${cls.practice.name} в ${timeText} ч., ${enrolled} записани`
+      : `До 2 часа: ${cls.practice.name} в ${timeText} ч., ${enrolled} записани`;
 
   const roster =
     enrolled === 0

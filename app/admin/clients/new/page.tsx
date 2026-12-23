@@ -5,7 +5,7 @@ import { getStaffUser } from "@/lib/auth/getStaffUser";
 import { AddClientForm } from "../_components/AddClientForm";
 import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Добави клиент" };
+export const metadata = { title: "FitLab Varna | Добави клиент" };
 
 export default async function AdminClientsNewPage() {
   // Coaches can add clients too — the action re-checks the role server-side.

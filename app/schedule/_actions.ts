@@ -416,7 +416,7 @@ export async function joinWaitlistAction(
   }
   const remaining = cls.capacity - cls._count.bookings;
   if (remaining > 0) {
-    return { ok: false, message: "Класът има свободно място — запиши се директно." };
+    return { ok: false, message: "Класът има свободно място. Запиши се директно." };
   }
 
   const existingBooking = await prisma.booking.findFirst({

@@ -13,7 +13,7 @@ import { Heartbeat } from "@/app/_components/Heartbeat";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "FitLab Varna — Събития" };
+export const metadata = { title: "FitLab Varna | Събития" };
 
 const ACTIVE_STATUSES: BookingStatus[] = [
   BookingStatus.booked,
@@ -144,7 +144,7 @@ function EventCard({ event }: { event: EventRow }) {
           {event.practice.name}
         </h2>
         <p className="text-sm text-[color:var(--brand-purple)]/75">
-          {event.trainers.map((t) => t.name).join(" & ") || "—"} ·{" "}
+          {event.trainers.map((t) => t.name).join(" & ") || "-"} ·{" "}
           {event.studio.name}
         </p>
 

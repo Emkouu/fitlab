@@ -6,7 +6,7 @@ import { getAdminUser } from "@/lib/auth/getAdminUser";
 import { ClassFormPage } from "../_components/ClassFormPage";
 import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Добави нов клас" };
+export const metadata = { title: "FitLab Varna | Добави нов клас" };
 
 export default async function AdminScheduleNewPage() {
   // ─── Role gate (parent already guards, but double-check) ──────────────────

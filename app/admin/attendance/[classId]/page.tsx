@@ -20,7 +20,7 @@ import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "FitLab Varna — Присъствия по клас" };
+export const metadata = { title: "FitLab Varna | Присъствия по клас" };
 
 export default async function AdminAttendanceClassPage({
   params,
@@ -77,7 +77,7 @@ export default async function AdminAttendanceClassPage({
   });
   const clientOptions: ClientOption[] = allClients.map((u) => ({
     id: u.id,
-    name: u.fullName ?? u.email ?? u.phone ?? "—",
+    name: u.fullName ?? u.email ?? u.phone ?? "-",
     contact: u.phone ?? u.email ?? "",
   }));
   const enrolledIds = cls.bookings.map((b) => b.userId);
@@ -90,7 +90,7 @@ export default async function AdminAttendanceClassPage({
     userId: b.user.id,
     status: b.status,
     source: b.source,
-    who: b.user.fullName ?? b.user.email ?? b.user.phone ?? "—",
+    who: b.user.fullName ?? b.user.email ?? b.user.phone ?? "-",
     phone: b.user.phone,
     email: b.user.email,
     depositMinor: b.user.depositBalance,
@@ -153,7 +153,7 @@ export default async function AdminAttendanceClassPage({
           {cls.practice.name}
         </h1>
         <p className="text-sm text-[color:var(--brand-purple)]/75">
-          {cls.trainers.map((t) => t.name).join(" & ") || "—"} · {cls.studio.name}
+          {cls.trainers.map((t) => t.name).join(" & ") || "-"} · {cls.studio.name}
         </p>
       </section>
 

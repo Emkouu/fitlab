@@ -14,7 +14,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "FitLab Varna — Картови плащания" };
+export const metadata = { title: "FitLab Varna | Картови плащания" };
 
 /**
  * Every card transaction through the virtual POS, searchable by the identifiers

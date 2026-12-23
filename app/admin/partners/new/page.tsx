@@ -5,7 +5,7 @@ import { getAdminUser } from "@/lib/auth/getAdminUser";
 import { PartnerForm } from "../_components/PartnerForm";
 import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Добави партньор" };
+export const metadata = { title: "FitLab Varna | Добави партньор" };
 
 export default async function AdminPartnersNewPage() {
   const admin = await getAdminUser();

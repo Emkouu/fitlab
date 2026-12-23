@@ -329,7 +329,7 @@ function AttendanceItem({
           className="block w-full rounded-xl border border-[color:var(--brand-pink)]/60 bg-white px-3 py-2 text-sm font-medium text-[color:var(--brand-ink)] focus:border-[color:var(--brand-magenta)] focus:outline-none disabled:opacity-60"
         >
           <option value="" disabled>
-            — избери —
+            Избери
           </option>
           {CLASS_FEE_METHODS.map((m) => (
             <option key={m} value={m}>

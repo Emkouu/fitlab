@@ -123,7 +123,7 @@ export function ClientList({
               <CardShell id={r.id} canOpenDetail={canOpenDetail}>
                 <div className="mb-1 flex items-baseline justify-between gap-3">
                   <p className="font-display text-[15px] font-semibold leading-tight">
-                    {r.fullName ?? "—"}
+                    {r.fullName ?? "-"}
                   </p>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider ${ROLE_COLOR[r.role]}`}
@@ -132,7 +132,7 @@ export function ClientList({
                   </span>
                 </div>
                 <p className="truncate text-xs text-[color:var(--brand-purple)]/70">
-                  {r.email ?? r.phone ?? "—"}
+                  {r.email ?? r.phone ?? "-"}
                 </p>
                 <div className="mt-2 flex items-center justify-between text-[12px]">
                   <span className="text-[color:var(--brand-purple)]/60">

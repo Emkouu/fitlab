@@ -63,7 +63,7 @@ export const addClientSchema = z
       .or(z.literal("")),
   })
   .refine((d) => (d.phone && d.phone !== "") || (d.email && d.email !== ""), {
-    message: "Добави телефон или имейл — иначе клиентът не може да влезе.",
+    message: "Добави телефон или имейл, иначе клиентът не може да влезе.",
     path: ["phone"],
   });
 

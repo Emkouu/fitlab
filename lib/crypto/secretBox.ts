@@ -19,7 +19,7 @@ const PREFIX = "v1";
 export class MissingEncryptionKeyError extends Error {
   constructor() {
     super(
-      "SETTINGS_ENCRYPTION_KEY не е зададен — паролата не може да бъде запазена.",
+      "SETTINGS_ENCRYPTION_KEY не е зададен. Паролата не може да бъде запазена.",
     );
     this.name = "MissingEncryptionKeyError";
   }

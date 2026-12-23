@@ -27,7 +27,7 @@ import { STUDIO_SLUG } from "@/lib/studio";
 import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 import { FiscalizeButton } from "../_components/FiscalizeButton";
 
-export const metadata = { title: "FitLab Varna — Усвоени депозити" };
+export const metadata = { title: "FitLab Varna | Усвоени депозити" };
 
 /** Which key on the касов апарат this money has to be rung up on. */
 const ORIGIN_LABEL: Record<BurnOriginKey, string> = {
@@ -259,7 +259,7 @@ export default async function BurnedDepositsPage({
           За касовия апарат
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/70">
-          Усвоеният депозит е приход и се чука на касата — по начина, по който
+          Усвоеният депозит е приход и се чука на касата по начина, по който
           клиентът първоначално го е платил.
         </p>
 
@@ -308,7 +308,7 @@ export default async function BurnedDepositsPage({
         {queueByOrigin.unknown.count > 0 && (
           <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/55">
             „Неизвестен произход" са депозити, записани преди справката да
-            съществува — начинът на плащане не е записан никъде, така че сверете
+            съществува. Начинът на плащане не е записан никъде, така че сверете
             с клиентския профил, преди да ги чукнете.
           </p>
         )}
@@ -359,7 +359,7 @@ export default async function BurnedDepositsPage({
           </h2>
           <p className="mb-3 text-xs leading-relaxed text-[color:var(--brand-purple)]/70">
             Чукнати на касата, но депозитът е върнат след това (поправено „не
-            дойде"). Касовата бележка съществува — направете сторно и отбележете.
+            дойде"). Касовата бележка съществува. Направете сторно и отбележете.
           </p>
           <ul className="space-y-2.5">
             {storno.map((r) => (
@@ -383,7 +383,7 @@ export default async function BurnedDepositsPage({
                   {formatSofiaDay(r.scheduledClass.startAt)} · чукнат на{" "}
                   {r.depositFiscalizedAt
                     ? formatSofiaDateTime(r.depositFiscalizedAt)
-                    : "—"}
+                    : "-"}
                 </p>
                 <FiscalizeButton bookingId={r.id} fiscalized stornoNeeded />
               </li>
@@ -451,7 +451,7 @@ export default async function BurnedDepositsPage({
 
                 {r.cancelledAt && (
                   <p className="mt-2 text-[11px] text-[color:var(--brand-purple)]/60">
-                    Отписан на {formatSofiaDateTime(r.cancelledAt)} —{" "}
+                    Отписан на {formatSofiaDateTime(r.cancelledAt)} -{" "}
                     {hoursBeforeLabel(r.cancelledAt, r.scheduledClass.startAt)}{" "}
                     преди началото.
                   </p>
@@ -479,7 +479,7 @@ export default async function BurnedDepositsPage({
 
       <p className="mt-6 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/55">
         Сумата е точно това, което клиентът е държал по профила си в момента на
-        усвояването — не текущата настройка. Ако „не дойде" е било грешка,
+        усвояването, не текущата настройка. Ако „не дойде" е било грешка,
         поправянето му на „дойде" връща същата сума; ако депозитът вече е бил
         чукнат, редът минава в „Чакат сторно".
       </p>

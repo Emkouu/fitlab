@@ -6,7 +6,7 @@ import { getAdminUser } from "@/lib/auth/getAdminUser";
 import { PracticeList } from "./_components/PracticeList";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Управление на практики" };
+export const metadata = { title: "FitLab Varna | Управление на практики" };
 
 type AdminPracticesPageProps = {
   searchParams?: Promise<{ success?: string }>;

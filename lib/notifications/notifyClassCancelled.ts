@@ -78,7 +78,7 @@ export async function notifyClassCancelled(
           <strong>${dateText} в ${timeText} ч.</strong> беше отменен.
         </p>
         <p style="font-size:14px;line-height:1.6">
-          Депозитът ти остава по профила — разгледай другите свободни часове в
+          Депозитът ти остава по профила. Разгледай другите свободни часове в
           графика.
         </p>
         <p style="margin:20px 0">
@@ -94,7 +94,7 @@ export async function notifyClassCancelled(
 
     await deliverEmail({
       to: u.email,
-      subject: `Отменен клас — ${cls.practice.name} (${dateText})`,
+      subject: `Отменен клас: ${cls.practice.name} (${dateText})`,
       html,
       tag: "notifyClassCancelled",
     });

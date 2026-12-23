@@ -95,8 +95,8 @@ export async function notifyAdminsNewBooking(
     .filter((e): e is string => Boolean(e));
   if (recipients.length === 0) return;
   const trainersText =
-    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "—";
-  const contact = booking.user.phone ?? booking.user.email ?? "—";
+    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "-";
+  const contact = booking.user.phone ?? booking.user.email ?? "-";
   const html = `
     <div style="font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#2a0e2e">
       <h2 style="margin:0 0 12px;color:#c2158a">Нова резервация</h2>
@@ -112,7 +112,7 @@ export async function notifyAdminsNewBooking(
 
   await deliverEmail({
     to: recipients,
-    subject: `Нова резервация — ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
+    subject: `Нова резервация: ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
     html,
     tag: "notifyAdminsNewBooking",
   });

@@ -6,7 +6,7 @@ import { Breadcrumb } from "@/app/_components/Breadcrumb";
 import { LoginForm } from "./_components/LoginForm";
 
 export const metadata = {
-  title: "FitLab Varna — Вход",
+  title: "FitLab Varna | Вход",
 };
 
 export default function LoginPage() {

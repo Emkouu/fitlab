@@ -195,7 +195,7 @@ function ClassRow({
           {cls.practice.name}
         </h3>
         <div className="mt-2 space-y-0.5 text-xs text-[color:var(--brand-purple)]/75">
-          <p>{cls.trainers.map((t) => t.name).join(" & ") || "—"}</p>
+          <p>{cls.trainers.map((t) => t.name).join(" & ") || "-"}</p>
           <div className="flex items-center justify-between">
             <span>{cls.durationMinutes} мин</span>
             <span>

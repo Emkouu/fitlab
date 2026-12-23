@@ -54,7 +54,7 @@ export function ClassReminder(props: ClassReminderProps) {
   } = props;
 
   const greeting = `Здравей, ${greetingName ?? "приятелю"}!`;
-  const preview = `${practiceName} — ${dateText} в ${timeText}`;
+  const preview = `${practiceName}, ${dateText} в ${timeText}`;
 
   return (
     <Html lang="bg">

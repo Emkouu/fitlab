@@ -43,7 +43,7 @@ export async function sendSpotAvailableEmail(
 
   const sent = await deliverEmail({
     to: input.to,
-    subject: `Освободи се място — ${input.practiceName} на ${input.dateText} в ${input.timeText}`,
+    subject: `Освободи се място: ${input.practiceName} на ${input.dateText} в ${input.timeText}`,
     react: reactNode,
     tag: "notifications",
   });

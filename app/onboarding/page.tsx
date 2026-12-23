@@ -10,7 +10,7 @@ import { isProfileComplete } from "@/lib/auth/profileComplete";
 import { OnboardingForm } from "./_components/OnboardingForm";
 
 export const metadata = {
-  title: "FitLab Varna — Добре дошли",
+  title: "FitLab Varna | Добре дошли",
 };
 
 export const dynamic = "force-dynamic";

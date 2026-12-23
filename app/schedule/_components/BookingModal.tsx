@@ -322,7 +322,7 @@ export function BookingModal({
                           <strong className="font-display">
                             Идвам за първи път.
                           </strong>{" "}
-                          Запази ми място без депозит — ще платя депозита и
+                          Запази ми място без депозит. Ще платя депозита и
                           тренировката на място, след като видя студиото. Важи{" "}
                           <strong>само за първата резервация</strong>.
                         </span>
@@ -367,7 +367,7 @@ export function BookingModal({
                       className="block w-full rounded-2xl border border-[color:var(--brand-pink)]/70 bg-white px-3.5 py-3 text-sm font-medium text-[color:var(--brand-ink)] focus:border-[color:var(--brand-magenta)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand-magenta)]/30 disabled:opacity-60"
                     >
                       <option value="" disabled>
-                        — избери —
+                        Избери
                       </option>
                       {CLASS_FEE_METHODS.map((m) => (
                         <option key={m} value={m}>
@@ -390,10 +390,10 @@ export function BookingModal({
                       <strong className="font-display text-[color:var(--brand-purple)]">
                         до {row.studio.cancelWindowHours} часа
                       </strong>{" "}
-                      преди класа — депозитът остава по профила ти.
+                      преди класа. Депозитът остава по профила ти.
                     </li>
                     <li>След това депозитът се усвоява.</li>
-                    <li>Неявяване — депозитът се усвоява.</li>
+                    <li>При неявяване депозитът се усвоява.</li>
                   </ul>
                   {hasDeposit && (
                     <DepositTerms cancelWindowHours={row.studio.cancelWindowHours} />
@@ -604,7 +604,7 @@ function ChildSection({
   return (
     <Section title="Детска тренировка">
       <p className="mb-3 text-[13px] leading-relaxed text-[color:var(--brand-purple)]/80">
-        Записваш дете. Мястото се пази на твоя профил — депозитът и
+        Записваш дете. Мястото се пази на твоя профил. Депозитът и
         контактите са твоите.
       </p>
 
@@ -735,12 +735,12 @@ function DepositTerms({ cancelWindowHours }: { cancelWindowHours: number }) {
   return (
     <ul className="mt-3 space-y-1.5 rounded-2xl bg-[color:var(--brand-pink-soft)]/50 px-3.5 py-3 text-[12px] leading-relaxed text-[color:var(--brand-purple)]/80">
       <li>
-        <strong>Ползване:</strong> депозитът е <strong>безсрочен</strong> — стои
+        <strong>Ползване:</strong> депозитът е <strong>безсрочен</strong>: стои
         по профила ти и важи за неограничен брой следващи резервации. Записването
         не го изразходва.
       </li>
       <li>
-        <strong>Не се приспада</strong> от цената на тренировката — тя се плаща
+        <strong>Не се приспада</strong> от цената на тренировката, тя се плаща
         отделно, на място.
       </li>
       <li>
@@ -750,9 +750,9 @@ function DepositTerms({ cancelWindowHours }: { cancelWindowHours: number }) {
       </li>
       <li>
         <strong>Възстановяване:</strong> ако не искаш да го ползваш повече, пиши
-        ни и възстановяваме сумата в срок до <strong>14 дни</strong> — платените
+        ни и възстановяваме сумата в срок до <strong>14 дни</strong>: платените
         с карта депозити се връщат{" "}
-        <strong>по същата карта</strong>, платените в брой — в брой в студиото.
+        <strong>по същата карта</strong>, а платените в брой се връщат в брой в студиото.
       </li>
     </ul>
   );

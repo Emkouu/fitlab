@@ -164,9 +164,9 @@ export default async function AccountPage() {
       </div>
 
       <dl className="mb-8 space-y-2 rounded-2xl bg-white px-5 py-4 shadow-[0_1px_2px_rgba(123,45,142,0.05),0_4px_16px_-8px_rgba(236,72,153,0.18)]">
-        <Row label="Име" value={profile?.fullName ?? "—"} />
-        <Row label="Имейл" value={profile?.email ?? user.email ?? "—"} />
-        <Row label="Телефон" value={profile?.phone ?? "—"} />
+        <Row label="Име" value={profile?.fullName ?? "-"} />
+        <Row label="Имейл" value={profile?.email ?? user.email ?? "-"} />
+        <Row label="Телефон" value={profile?.phone ?? "-"} />
         <Row label="Роля" value={profile?.role ?? "member"} mono />
         {profile?.depositBalance !== undefined && (
           <Row
@@ -221,7 +221,7 @@ export default async function AccountPage() {
             Лоялна програма
           </h2>
           <p className="mb-4 text-xs text-[color:var(--brand-purple)]/70">
-            Отстъпки от нашите партньори — само за клиенти на FitLab.
+            Отстъпки от нашите партньори само за клиенти на FitLab.
           </p>
           <PartnerPerks partners={partners} />
         </div>

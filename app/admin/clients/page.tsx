@@ -10,7 +10,7 @@ import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "FitLab Varna — Клиенти" };
+export const metadata = { title: "FitLab Varna | Клиенти" };
 
 type AdminClientsPageProps = {
   searchParams?: Promise<{ success?: string }>;

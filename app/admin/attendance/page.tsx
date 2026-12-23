@@ -15,7 +15,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "FitLab Varna — Присъствия" };
+export const metadata = { title: "FitLab Varna | Присъствия" };
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -84,7 +84,7 @@ export default async function AdminAttendanceIndexPage() {
     dayText: formatSofiaDay(c.startAt),
     timeText: formatSofiaTime(c.startAt),
     practiceName: c.practice.name,
-    trainersText: c.trainers.map((t) => t.name).join(" & ") || "—",
+    trainersText: c.trainers.map((t) => t.name).join(" & ") || "-",
     bookingsCount: c._count.bookings,
     unmarked: c.unmarked,
     isUpcoming: c.startAt.getTime() > now.getTime(),
@@ -117,7 +117,7 @@ export default async function AdminAttendanceIndexPage() {
       </div>
 
       <p className="mb-5 text-sm text-[color:var(--brand-purple)]/70">
-        Класът минава в „Минали“ в момента, в който започне — оттам се
+        Класът минава в „Минали“ в момента, в който започне. Оттам се
         отбелязват присъствията.
       </p>
 

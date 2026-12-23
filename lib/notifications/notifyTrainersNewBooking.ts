@@ -41,7 +41,7 @@ export async function notifyTrainersNewBooking(bookingId: string): Promise<void>
     booking.user.phone ??
     booking.user.email ??
     "Клиент";
-  const contact = booking.user.phone ?? booking.user.email ?? "—";
+  const contact = booking.user.phone ?? booking.user.email ?? "-";
 
   // Only trainers of THIS class who have a linked account email.
   const recipients = cls.trainers
@@ -65,7 +65,7 @@ export async function notifyTrainersNewBooking(bookingId: string): Promise<void>
       </div>`;
     await deliverEmail({
       to: trainer.email,
-      subject: `Нова резервация — ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
+      subject: `Нова резервация: ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
       html,
       tag: "notifyTrainersNewBooking",
     });

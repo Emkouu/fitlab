@@ -92,8 +92,8 @@ export async function notifyAdminsCardPayment(bookingId: string): Promise<void> 
   if (recipients.length === 0) return;
 
   const trainersText =
-    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "—";
-  const contact = booking.user.phone ?? booking.user.email ?? "—";
+    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "-";
+  const contact = booking.user.phone ?? booking.user.email ?? "-";
   const row = (label: string, value: string) =>
     `<tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">${label}</td><td>${value}</td></tr>`;
 
@@ -109,10 +109,10 @@ export async function notifyAdminsCardPayment(bookingId: string): Promise<void> 
         ${row("Тренировка", cls.practice.name)}
         ${row("Треньор", trainersText)}
         ${row("Дата", `${dateText} в ${timeText} ч.`)}
-        ${row("Карта", payment.ecommCardMask ?? "—")}
-        ${row("TrnID", payment.ecommTransId ?? "—")}
-        ${row("RRN", payment.ecommRrn ?? "—")}
-        ${row("Код на одобрение", payment.ecommApprovalCode ?? "—")}
+        ${row("Карта", payment.ecommCardMask ?? "-")}
+        ${row("TrnID", payment.ecommTransId ?? "-")}
+        ${row("RRN", payment.ecommRrn ?? "-")}
+        ${row("Код на одобрение", payment.ecommApprovalCode ?? "-")}
       </table>
       <p style="font-size:12px;color:#6b476f;margin:14px 0 0">
         Депозитът е еднократна гаранция и остава по профила на клиента.
@@ -122,7 +122,7 @@ export async function notifyAdminsCardPayment(bookingId: string): Promise<void> 
 
   await deliverEmail({
     to: recipients,
-    subject: `Платен депозит ${amountText} — ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
+    subject: `Платен депозит ${amountText}, ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
     html,
     tag: "notifyAdminsCardPayment",
   });

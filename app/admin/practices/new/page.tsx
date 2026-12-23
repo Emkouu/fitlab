@@ -5,7 +5,7 @@ import { getAdminUser } from "@/lib/auth/getAdminUser";
 import { PracticeForm } from "../_components/PracticeForm";
 import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Добави практика" };
+export const metadata = { title: "FitLab Varna | Добави практика" };
 
 export default async function AdminPracticesNewPage() {
   const admin = await getAdminUser();

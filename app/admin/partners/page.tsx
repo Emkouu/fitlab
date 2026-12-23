@@ -6,7 +6,7 @@ import { getAdminUser } from "@/lib/auth/getAdminUser";
 import { PartnerList } from "./_components/PartnerList";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Лоялна програма" };
+export const metadata = { title: "FitLab Varna | Лоялна програма" };
 
 type AdminPartnersPageProps = {
   searchParams?: Promise<{ success?: string }>;
@@ -62,7 +62,7 @@ export default async function AdminPartnersPage({
           Лоялна програма
         </h1>
         <p className="mt-1 text-xs text-[color:var(--brand-purple)]/70">
-          Партньорски брандове с отстъпки — показват се в профила на клиентите
+          Партньорски брандове с отстъпки. Показват се в профила на клиентите
         </p>
       </div>
 

@@ -62,7 +62,7 @@ export function resolveMailTransport(
   if (!env.resendApiKey?.trim()) {
     return {
       kind: "none",
-      reason: "RESEND_API_KEY не е зададен на сървъра — имейлите не се изпращат",
+      reason: "RESEND_API_KEY не е зададен на сървъра. Имейлите не се изпращат",
     };
   }
 

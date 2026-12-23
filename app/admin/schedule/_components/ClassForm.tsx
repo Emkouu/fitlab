@@ -437,7 +437,7 @@ export function ClassForm({
               )}
             />
             <p className="mt-1 text-xs leading-relaxed text-[color:var(--brand-purple)]/65">
-              Празно – обичайната цена. 0 – „Свободно дарение“.
+              Празно: обичайната цена. При 0 се показва „Свободно дарение“.
             </p>
             {errors.priceEur && (
               <p className="mt-1 text-xs text-red-600">

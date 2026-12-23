@@ -18,7 +18,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "FitLab Varna — Клиент" };
+export const metadata = { title: "FitLab Varna | Клиент" };
 
 export default async function AdminClientDetailPage({
   params,
@@ -171,7 +171,7 @@ export default async function AdminClientDetailPage({
         <CardTransactions
           groups={cardPayments.map((p) => toCardTransactionGroup(p))}
           canRefund={admin.role === "super_admin"}
-          emptyText="Клиентът няма плащания с карта — депозитът е оставен на място или още не е плащал."
+          emptyText="Клиентът няма плащания с карта. Депозитът е оставен на място или още не е плащал."
         />
       </section>
 

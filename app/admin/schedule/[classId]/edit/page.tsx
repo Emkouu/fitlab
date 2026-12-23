@@ -8,7 +8,7 @@ import { AdminBreadcrumb } from "../../../_components/AdminBreadcrumb";
 import { formatSofiaTime, sofiaDateKey } from "@/lib/format";
 import type { ClassFormInput } from "@/lib/validation/classForm";
 
-export const metadata = { title: "FitLab Varna — Редактирай клас" };
+export const metadata = { title: "FitLab Varna | Редактирай клас" };
 
 interface EditPageProps {
   params: Promise<{ classId: string }>;

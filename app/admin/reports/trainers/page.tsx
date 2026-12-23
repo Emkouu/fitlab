@@ -21,7 +21,7 @@ import {
 import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 import { MonthNav } from "../../_components/MonthNav";
 
-export const metadata = { title: "FitLab Varna — Отчет по инструктори" };
+export const metadata = { title: "FitLab Varna | Отчет по инструктори" };
 
 /**
  * Per-trainer month report — super_admin only.
@@ -167,7 +167,7 @@ export default async function TrainerReportPage({
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className="font-display text-[15px] font-bold leading-tight">
-                    {trainerNames.get(e.trainerId) ?? "—"}
+                    {trainerNames.get(e.trainerId) ?? "-"}
                   </h2>
                   <span className="font-display text-base font-bold text-[color:var(--brand-magenta)]">
                     {formatEurMinor(e.cashMinor)}
@@ -236,7 +236,7 @@ export default async function TrainerReportPage({
 
       <p className="mt-6 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/55">
         „В брой" е цената на тренировката по посещенията, отчетени като платени в
-        брой — абонамент и Multisport се броят, но не се остойностяват, защото
+        брой. Абонамент и Multisport се броят, но не се остойностяват, защото
         през ръцете не минават пари. Тренировка с двама инструктори влиза изцяло
         при всеки от тях, така че сборът по инструктори може да е по-голям от
         оборота на студиото. Отвори тренировка, за да видиш поименно кой е бил.

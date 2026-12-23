@@ -100,12 +100,12 @@ export function TrainerList({ trainers, isSuperAdmin }: TrainerListProps) {
                 <td className="px-6 py-4 text-sm text-[color:var(--brand-ink)]/80">
                   {trainer.specialties.length > 0
                     ? trainer.specialties.map((s) => s.name).join(", ")
-                    : "—"}
+                    : "-"}
                 </td>
 
                 {/* Linked User */}
                 <td className="px-6 py-4 text-sm text-[color:var(--brand-ink)]/80">
-                  {trainer.user?.email || "—"}
+                  {trainer.user?.email || "-"}
                 </td>
 
                 {/* Actions */}

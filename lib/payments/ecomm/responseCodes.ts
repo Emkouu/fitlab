@@ -131,12 +131,12 @@ export function describeResultCode(code: string | null | undefined): string | nu
   return RESPONSE_CODES[code.trim()] ?? null;
 }
 
-/** `"116 — Decline, not sufficient funds"`, or just the code when unknown. */
+/** `"116: Decline, not sufficient funds"`, or just the code when unknown. */
 export function formatResultCode(code: string | null | undefined): string | null {
   if (!code) return null;
   const trimmed = code.trim();
   const description = describeResultCode(trimmed);
-  return description ? `${trimmed} — ${description}` : trimmed;
+  return description ? `${trimmed}: ${description}` : trimmed;
 }
 
 /** Approvals are the 0xx family (`000` = approved). Informational only. */

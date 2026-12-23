@@ -30,7 +30,7 @@ describe("describeResultCode", () => {
 
 describe("formatResultCode", () => {
   it("pairs the code with its reason", () => {
-    expect(formatResultCode("116")).toBe("116 — Decline, not sufficient funds");
+    expect(formatResultCode("116")).toBe("116: Decline, not sufficient funds");
   });
 
   it("falls back to the bare code when unknown", () => {

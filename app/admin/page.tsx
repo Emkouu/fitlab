@@ -10,7 +10,7 @@ import { dailyStats } from "@/lib/stats/turnover";
 import { classPriceMinor } from "@/lib/pricing";
 import { AdminActions } from "./_components/AdminActions";
 
-export const metadata = { title: "FitLab Varna — Админ панел" };
+export const metadata = { title: "FitLab Varna | Админ панел" };
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 

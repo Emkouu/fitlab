@@ -181,7 +181,7 @@ export function PracticeForm({ mode, initialData }: PracticeFormProps) {
         </label>
         <p className="mt-1 text-xs text-[color:var(--brand-purple)]/60">
           Опционално. Остави празно, за да се ползва цената по подразбиране от
-          Настройки. Крайна цена — показва се публично.
+          Настройки. Крайна цена. Показва се публично.
         </p>
         <Controller
           name="priceEur"
@@ -223,7 +223,7 @@ export function PracticeForm({ mode, initialData }: PracticeFormProps) {
               <span className="mt-0.5 block text-xs text-[color:var(--brand-purple)]/60">
                 Родителят записва детето: при записване се попълват името на
                 детето и кой ще го вземе след тренировката (родителят, детето се
-                прибира само, или друг човек — с име).
+                прибира само, или друг човек с име).
               </span>
             </span>
           </label>

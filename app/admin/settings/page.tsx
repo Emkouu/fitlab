@@ -10,7 +10,7 @@ import { EmailSettingsForm } from "./_components/EmailSettingsForm";
 import { emailSettingsView } from "@/lib/email/settings";
 import { formatSofiaDateTime } from "@/lib/format";
 
-export const metadata = { title: "FitLab Varna — Настройки" };
+export const metadata = { title: "FitLab Varna | Настройки" };
 
 /** Collapsed-state hint, so the accordion says where mail goes без да се отваря. */
 const TRANSPORT_NOTE: Record<string, string> = {

@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: EditPageProps) {
   });
   return {
     title: partner
-      ? `FitLab Varna — Редактиране на ${partner.name}`
-      : "FitLab Varna — Редактиране на партньор",
+      ? `FitLab Varna | Редактиране на ${partner.name}`
+      : "FitLab Varna | Редактиране на партньор",
   };
 }
 

@@ -16,8 +16,8 @@ const LOGO_URL =
 
 function subjectFor(type: ReminderType, practiceName: string, timeText: string) {
   return type === "24h"
-    ? `Утре те чакаме — ${practiceName} в ${timeText}`
-    : `До 2 часа — ${practiceName} в ${timeText}`;
+    ? `Утре те чакаме: ${practiceName} в ${timeText}`
+    : `До 2 часа: ${practiceName} в ${timeText}`;
 }
 
 export async function sendClassReminder(
@@ -63,7 +63,7 @@ export async function sendClassReminder(
   const dateText = formatSofiaDay(cls.startAt);
   const timeText = formatSofiaTime(cls.startAt);
   const trainersText =
-    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "—";
+    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "-";
 
   const accountUrl =
     (process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "http://localhost:3000") +

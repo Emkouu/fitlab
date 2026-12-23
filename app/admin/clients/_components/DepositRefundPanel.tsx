@@ -70,7 +70,7 @@ export function DepositRefundPanel({
       </h2>
       <p className="mt-2 text-xs leading-relaxed text-[color:var(--brand-purple)]/70">
         Клиентът има депозит {formatEurMinor(depositBalance)} по профила. Ако не
-        желае да го ползва за следващи класове, върни му сумата — по същата карта,
+        желае да го ползва за следващи класове, върни му сумата по същата карта,
         ако е платена с карта, или в брой, ако е оставена на място.
       </p>
 
@@ -107,7 +107,7 @@ export function DepositRefundPanel({
             </div>
           ) : (
             <p className="mt-4 rounded-xl bg-[color:var(--brand-pink-soft)]/60 px-3 py-2 text-xs text-[color:var(--brand-purple)]/75">
-              Няма платена с карта транзакция — депозитът е оставен в брой и се
+              Няма платена с карта транзакция. Депозитът е оставен в брой и се
               връща в брой в студиото.
             </p>
           )}

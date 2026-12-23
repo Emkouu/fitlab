@@ -41,7 +41,7 @@ export function CookieBanner() {
       <div className="mx-auto flex w-full max-w-[440px] flex-col gap-3 rounded-3xl border border-[color:var(--brand-pink)]/60 bg-white p-4 shadow-[0_20px_60px_-10px_rgba(123,45,142,0.35)] md:max-w-xl md:flex-row md:items-center">
         <p className="flex-1 text-[13px] leading-relaxed text-[color:var(--brand-ink)]/80">
           Използваме само строго необходими бисквитки, за да работи входът и
-          резервациите — без реклами и проследяване.{" "}
+          резервациите, без реклами и проследяване.{" "}
           <Link
             href="/policies#cookies"
             className="font-semibold text-[color:var(--brand-magenta)] underline underline-offset-2 hover:text-[color:var(--brand-purple)]"

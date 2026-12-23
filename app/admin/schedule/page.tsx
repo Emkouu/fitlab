@@ -8,7 +8,7 @@ import Link from "next/link";
 import { AdminScheduleSurface } from "./_components/AdminScheduleSurface";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Admin Schedule" };
+export const metadata = { title: "FitLab Varna | Admin Schedule" };
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 

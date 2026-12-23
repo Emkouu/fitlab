@@ -15,7 +15,7 @@ import { classPriceLabel, classPriceMinor } from "@/lib/pricing";
 import { PrintButton } from "./_components/PrintButton";
 
 export const metadata = {
-  title: "FitLab Varna — Електронна разписка",
+  title: "FitLab Varna | Електронна разписка",
   robots: { index: false, follow: false },
 };
 
@@ -81,7 +81,7 @@ export default async function ReceiptPage({
   const paid = payment?.status === PaymentStatus.paid;
   const refunded = payment?.status === PaymentStatus.refunded;
 
-  const clientName = booking.user.fullName ?? booking.user.email ?? "—";
+  const clientName = booking.user.fullName ?? booking.user.email ?? "-";
   const studioAddress = cls.studio.address ?? "гр. Варна";
   const classPrice = classPriceMinor(cls.practice, cls.studio);
   // Transaction date = when the money moved, not when the row was created.
@@ -141,7 +141,7 @@ export default async function ReceiptPage({
 
           <Row
             label="Описание на услугата"
-            value={`Депозит за запазване на място — ${cls.practice.name}`}
+            value={`Депозит за запазване на място: ${cls.practice.name}`}
           />
           <Row
             label="Клас"
@@ -160,7 +160,7 @@ export default async function ReceiptPage({
 
           <Row
             label="Стойност на транзакцията"
-            value={payment ? `${formatEurMinor(payment.amount)} (${payment.currency})` : "—"}
+            value={payment ? `${formatEurMinor(payment.amount)} (${payment.currency})` : "-"}
             emphasis
           />
           {payment?.ecommCardMask && <Row label="Карта" value={payment.ecommCardMask} mono />}
@@ -171,7 +171,7 @@ export default async function ReceiptPage({
           {refunded && payment?.refundedAt && (
             <Row
               label="Възстановена сума"
-              value={`${formatEurMinor(payment.refundedAmount ?? payment.amount)} на ${formatSofiaDateTime(payment.refundedAt)} — по същата карта`}
+              value={`${formatEurMinor(payment.refundedAmount ?? payment.amount)} на ${formatSofiaDateTime(payment.refundedAt)}, по същата карта`}
             />
           )}
         </dl>
@@ -185,7 +185,7 @@ export default async function ReceiptPage({
 
         <p className="mt-3 text-[12px] leading-relaxed text-[color:var(--brand-purple)]/75">
           Плащането е обработено през {ACQUIRER.productDefinite} на{" "}
-          {ACQUIRER.name}. <strong>Запази или отпечатай тази разписка</strong> —
+          {ACQUIRER.name}. <strong>Запази или отпечатай тази разписка</strong>,
           тя е доказателството ти за направената поръчка. Копие получаваш и на
           имейл.
         </p>

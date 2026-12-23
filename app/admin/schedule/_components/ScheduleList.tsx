@@ -50,7 +50,7 @@ function CopyClassLink({
     state === "copied"
       ? "Линкът е копиран ✓"
       : state === "failed"
-        ? "Копирането не стана — линкът е в адреса на класа"
+        ? "Копирането не стана. Линкът е в адреса на класа"
         : "Копирай линк за записване";
 
   return (
@@ -79,7 +79,7 @@ function CopyClassLink({
       </button>
       {!opensBookingModal && (
         <p className="mt-1.5 text-[11px] leading-snug text-[color:var(--brand-purple)]/60">
-          Класът е извън 7-дневния прозорец, който клиентите виждат — линкът ще
+          Класът е извън 7-дневния прозорец, който клиентите виждат. Линкът ще
           отвори графика, но не и прозореца за записване.
         </p>
       )}
@@ -164,7 +164,7 @@ export function ScheduleList({
                 {/* Meta info: trainers, duration, capacity, active bookings, deposit */}
                 <div className="mt-3 space-y-1 text-xs text-[color:var(--brand-purple)]/75">
                   <p>
-                    {cls.trainers.map((t) => t.name).join(" & ") || "—"}
+                    {cls.trainers.map((t) => t.name).join(" & ") || "-"}
                   </p>
                   <div className="flex items-center justify-between">
                     <span>{cls.durationMinutes} мин</span>

@@ -80,7 +80,7 @@ export function CancelBookingButton({ booking, cancelWindowHours = 4, onCancelle
         ) : canCancelSafely ? (
           "Отмяна"
         ) : (
-          "Отмяна (депозит — изгубен)"
+          "Отмяна (депозитът се губи)"
         )}
       </button>
       {!canCancelSafely && (

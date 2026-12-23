@@ -172,7 +172,7 @@ function ProfileForm({
           />
           {user.hasAuthAccount && (
             <p className="mt-1 text-[11px] text-[color:var(--brand-purple)]/60">
-              Клиентът вече има акаунт за вход — при следващото влизане имейлът
+              Клиентът вече има акаунт за вход. При следващото влизане имейлът
               се връща към този в акаунта.
             </p>
           )}
@@ -463,7 +463,7 @@ function BookingRow({
               checked={override}
               onChange={(e) => setOverride(e.target.checked)}
             />
-            Override — запази депозита независимо от прозореца
+            Override: запази депозита независимо от прозореца
           </label>
           <button
             type="button"

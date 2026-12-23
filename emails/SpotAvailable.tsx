@@ -50,7 +50,7 @@ export function SpotAvailable(props: SpotAvailableProps) {
   } = props;
 
   const greeting = `Здравей, ${greetingName ?? "приятелю"}!`;
-  const preview = `Освободи се място за ${practiceName} — ${dateText} в ${timeText}`;
+  const preview = `Освободи се място за ${practiceName}, ${dateText} в ${timeText}`;
 
   return (
     <Html lang="bg">
@@ -77,7 +77,7 @@ export function SpotAvailable(props: SpotAvailableProps) {
             </Text>
 
             <Text style={{ fontSize: 14, color: ACCENT, marginBottom: 16 }}>
-              Класът, който чакаше, вече има свободно място. Бъди бърз — местата се запълват първо за първи.
+              Класът, който чакаше, вече има свободно място. Бъди бърз. Местата се запълват първо за първи.
             </Text>
 
             <Section

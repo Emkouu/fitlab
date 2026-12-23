@@ -31,7 +31,7 @@ import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 import { MonthNav } from "../_components/MonthNav";
 import { ShowMore } from "./_components/ShowMore";
 
-export const metadata = { title: "FitLab Varna — Статистика" };
+export const metadata = { title: "FitLab Varna | Статистика" };
 
 /** Which key on the касов апарат a burned deposit has to be rung up on. */
 const BURN_ORIGIN_ROWS: Array<{ key: BurnOriginKey; label: string }> = [
@@ -216,7 +216,7 @@ export default async function AdminStatsPage({
           Приети депозити
         </h2>
         <p className="mb-3 text-xs leading-relaxed text-[color:var(--brand-purple)]/70">
-          Депозити, платени през {formatMonthKeyBg(monthKey)} — в брой на място
+          Депозити, платени през {formatMonthKeyBg(monthKey)}: в брой на място
           или с карта през сайта.
         </p>
 
@@ -263,7 +263,7 @@ export default async function AdminStatsPage({
         {received.returnedCount > 0 && (
           <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/55">
             Върнати през месеца: {formatEurMinor(received.returnedMinor)} (
-            {received.returnedCount} бр.) — остават{" "}
+            {received.returnedCount} бр.), остават{" "}
             {formatEurMinor(received.netMinor)}.
           </p>
         )}
@@ -281,7 +281,7 @@ export default async function AdminStatsPage({
           Усвоени депозити
         </h2>
         <p className="mb-3 text-xs leading-relaxed text-[color:var(--brand-purple)]/70">
-          Депозити, които остават за студиото — неявяване или отказ след срока.
+          Депозити, които остават за студиото: неявяване или отказ след срока.
         </p>
 
         {/* One card, in the order the desk works: the month's total, then only
@@ -415,7 +415,7 @@ export default async function AdminStatsPage({
         </a>
 
         <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/55">
-          Усвоеният депозит е приход и се чука на касовия апарат — по начина, по
+          Усвоеният депозит е приход и се чука на касовия апарат по начина, по
           който клиентът го е платил. Сумата е това, което реално е платил и е
           изгубил, записано на резервацията в момента на усвояването. Поправено
           „не дойде" връща депозита и той отпада от справката.
@@ -448,7 +448,7 @@ export default async function AdminStatsPage({
       <p className="mt-6 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/55">
         Оборотът е парите, които реално са влезли: приетите депозити (в брой и с
         карта, минус върнатите) плюс таксите за тренировки, платени в брой.
-        Абонаментна карта и Multisport се броят, но не се остойностяват — тези
+        Абонаментна карта и Multisport се броят, но не се остойностяват: тези
         пари не минават през системата. Самото записване не е пари.
       </p>
     </main>

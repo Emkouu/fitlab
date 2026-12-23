@@ -6,7 +6,7 @@ import { getAdminUser } from "@/lib/auth/getAdminUser";
 import { TrainerFormPage } from "../_components/TrainerFormPage";
 import { AdminBreadcrumb } from "../../_components/AdminBreadcrumb";
 
-export const metadata = { title: "FitLab Varna — Добави треньор" };
+export const metadata = { title: "FitLab Varna | Добави треньор" };
 
 export default async function AdminTrainersNewPage() {
   // ─── Role gate ──────────────────────────────────────────────────────────

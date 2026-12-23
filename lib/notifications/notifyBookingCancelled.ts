@@ -94,7 +94,7 @@ export async function notifyBookingCancelled(
       </div>`;
     await deliverEmail({
       to: booking.user.email,
-      subject: `Отменена резервация — ${cls.practice.name} (${dateText})`,
+      subject: `Отменена резервация: ${cls.practice.name} (${dateText})`,
       html,
       tag: "notifyBookingCancelled",
     });
@@ -137,7 +137,7 @@ export async function notifyBookingCancelled(
     .filter((e): e is string => Boolean(e));
   if (recipients.length === 0) return;
 
-  const contact = booking.user.phone ?? booking.user.email ?? "—";
+  const contact = booking.user.phone ?? booking.user.email ?? "-";
   const html = `
     <div style="font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#2a0e2e">
       <h2 style="margin:0 0 12px;color:#c2158a">Клиент отмени резервация</h2>
@@ -151,7 +151,7 @@ export async function notifyBookingCancelled(
     </div>`;
   await deliverEmail({
     to: recipients,
-    subject: `Отменена резервация — ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
+    subject: `Отменена резервация: ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
     html,
     tag: "notifyBookingCancelled",
   });

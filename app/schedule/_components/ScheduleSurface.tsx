@@ -187,7 +187,7 @@ export function ScheduleSurface({
 
       {/* Rolling 7-day window — spelled out so „събота" is never ambiguous. */}
       <p className="mb-5 text-[11px] leading-snug text-[color:var(--brand-purple)]/55">
-        Показваме програмата за 7 дни напред — до {formatWindowEnd(windowEndKey)}.
+        Показваме програмата за 7 дни напред, до {formatWindowEnd(windowEndKey)}.
       </p>
 
       {/* ─── Active view ──────────────────────────────────────── */}

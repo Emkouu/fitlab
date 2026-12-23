@@ -93,7 +93,7 @@ export async function markAttendanceAction(input: {
   }
 
   console.log(
-    `[admin-audit] markAttendance by=${admin.id} booking=${booking.id} outcome=${input.outcome} method=${input.method ?? "—"} burned=${depositBurned} restored=${depositRestored}`,
+    `[admin-audit] markAttendance by=${admin.id} booking=${booking.id} outcome=${input.outcome} method=${input.method ?? "-"} burned=${depositBurned} restored=${depositRestored}`,
   );
 
   revalidatePath("/admin/attendance");

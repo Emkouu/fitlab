@@ -66,7 +66,7 @@ export const PROCESSORS = [
   {
     name: "Supabase, Inc.",
     purpose: "хостинг на базата данни, вход с еднократен код и съхранение на снимки",
-    safeguard: "сървъри в ЕС; при трансфер извън ЕИП — стандартни договорни клаузи",
+    safeguard: "сървъри в ЕС; при трансфер извън ЕИП се прилагат стандартни договорни клаузи",
   },
   {
     name: "Vercel, Inc.",
@@ -75,7 +75,7 @@ export const PROCESSORS = [
   },
   {
     name: "Resend (Plus Five Five, Inc.)",
-    purpose: "изпращане на транзакционни имейли — разписки, напомняния, известия",
+    purpose: "изпращане на транзакционни имейли: разписки, напомняния, известия",
     safeguard: "стандартни договорни клаузи на Европейската комисия",
   },
 ] as const;
@@ -96,4 +96,4 @@ export const CPC = {
 } as const;
 
 /** Shown as „Последна актуализация" on the policies page. Bump on every edit. */
-export const POLICIES_LAST_UPDATED = "07.08.2026 г.";
+export const POLICIES_LAST_UPDATED = "23.12.2026 г.";

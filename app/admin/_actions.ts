@@ -363,7 +363,7 @@ export async function deleteClassAction(
       ok: false,
       reason: "payment_records",
       message:
-        "По класа има картови плащания — записите се пазят минимум 13 месеца. Класът може само да бъде отменен.",
+        "По класа има картови плащания. Записите се пазят минимум 13 месеца. Класът може само да бъде отменен.",
     };
   }
 
@@ -1131,7 +1131,7 @@ export async function updateClientAction(
   }
 
   console.log(
-    `[admin-audit] updateClient by=${admin.id} target=${data.userId} role=${data.role} balance=${data.depositBalance}${editsEmail ? ` email=${email ?? "—"}` : ""}`,
+    `[admin-audit] updateClient by=${admin.id} target=${data.userId} role=${data.role} balance=${data.depositBalance}${editsEmail ? ` email=${email ?? "-"}` : ""}`,
   );
 
   revalidatePath(`/admin/clients/${data.userId}`);
@@ -1280,7 +1280,7 @@ export async function deleteBookingAction(
     return {
       ok: false,
       message:
-        "По записването има картово плащане — записът се пази минимум 13 месеца и не може да се изтрие.",
+        "По записването има картово плащане. Записът се пази минимум 13 месеца и не може да се изтрие.",
     };
   }
 
@@ -1979,7 +1979,7 @@ export async function refundDepositAction(
         ok: false,
         message:
           refund.reason === "unsupported"
-            ? "Тази транзакция не може да се възстанови автоматично — обработи я през банката."
+            ? "Тази транзакция не може да се възстанови автоматично. Обработи я през банката."
             : "Банката отказа възстановяването. Провери транзакцията и опитай отново.",
       };
     }
@@ -2108,7 +2108,7 @@ export async function recheckPaymentAction(
     revalidatePath("/admin/payments");
 
     if (settled.status === "paid") {
-      return { ok: true, message: "Банката потвърди плащането — резервацията е платена." };
+      return { ok: true, message: "Банката потвърди плащането. Резервацията е платена." };
     }
     if (settled.status === "pending") {
       return {
@@ -2163,7 +2163,7 @@ export async function recheckPaymentAction(
     return {
       ok: true,
       message:
-        "Банката е приела плащането, но резервацията е отказана — сумата трябва да се върне по картата.",
+        "Банката е приела плащането, но резервацията е отказана. Сумата трябва да се върне по картата.",
     };
   }
   return {
@@ -2239,7 +2239,7 @@ export async function refundTransactionAction(
       return {
         ok: false,
         message:
-          "Тази транзакция не е през виртуалния ПОС — обработи я директно през банката.",
+          "Тази транзакция не е през виртуалния ПОС. Обработи я директно през банката.",
       };
     }
     if (refund.reason === "not_paid") {
@@ -2300,7 +2300,7 @@ export async function refundTransactionAction(
   return {
     ok: true,
     message: bookingStillActive
-      ? "Сумата е върната по картата. Резервацията остава активна — отпиши клиента, ако мястото трябва да се освободи."
+      ? "Сумата е върната по картата. Резервацията остава активна. Отпиши клиента, ако мястото трябва да се освободи."
       : "Сумата е върната по картата.",
   };
 }
@@ -2372,8 +2372,8 @@ export async function updateEmailSettingsAction(
 
   console.log(
     `[admin-audit] updateEmailSettings by=${admin.id} from=${
-      data.fromEmail ?? "—"
-    } replyTo=${data.replyTo ?? "—"}`,
+      data.fromEmail ?? "-"
+    } replyTo=${data.replyTo ?? "-"}`,
   );
 
   revalidatePath("/admin/settings");

@@ -11,7 +11,7 @@ import { PaymentLogos } from "@/app/_components/PaymentLogos";
 import { EcommRedirectForm } from "./_components/EcommRedirectForm";
 
 export const metadata = {
-  title: "FitLab Varna — Плащане",
+  title: "FitLab Varna | Плащане",
   robots: { index: false, follow: false },
 };
 
@@ -87,7 +87,7 @@ export default async function PayPage({
         </h1>
 
         <dl className="mt-4 space-y-2 rounded-2xl bg-[color:var(--brand-pink-soft)]/50 p-4">
-          <Row label="Услуга" value={`Депозит — ${cls.practice.name}`} />
+          <Row label="Услуга" value={`Депозит: ${cls.practice.name}`} />
           <Row
             label="Клас"
             value={`${formatSofiaDay(cls.startAt)}, ${formatSofiaTime(cls.startAt)} · ${cls.studio.name}`}

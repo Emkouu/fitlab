@@ -155,7 +155,7 @@ function Attempt({
       {attempt.canRecheck && (
         <>
           <p className="mt-2 text-[11px] leading-relaxed text-[color:var(--brand-purple)]/70">
-            Транзакцията е регистрирана, но резултат не е получен — клиентът не се
+            Транзакцията е регистрирана, но резултат не е получен. Клиентът не се
             е върнал от страницата на банката.
           </p>
           <button
@@ -268,7 +268,7 @@ function Row({
       <dt className="w-28 shrink-0 font-mono text-[10px] uppercase tracking-wide text-[color:var(--brand-purple)]/60">
         {label}
       </dt>
-      <dd className="min-w-0 flex-1 break-words">{value ?? "—"}</dd>
+      <dd className="min-w-0 flex-1 break-words">{value ?? "-"}</dd>
     </div>
   );
 }

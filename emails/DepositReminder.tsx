@@ -85,7 +85,7 @@ export function DepositReminder(props: DepositReminderProps) {
               {depositText}
             </Text>
             <Text style={{ color: MUTED, fontSize: 13, lineHeight: "20px", margin: "8px 0 0" }}>
-              Депозитът е еднократен и остава по профила ти — не е цена на
+              Депозитът е еднократен и остава по профила ти. Не е цена на
               тренировката и не се приспада от нея.
             </Text>
           </Section>
@@ -100,7 +100,7 @@ export function DepositReminder(props: DepositReminderProps) {
           </Section>
 
           <Text style={{ color: BRAND, fontSize: 14, lineHeight: "22px", margin: "0 0 20px" }}>
-            Може и без карта — остави депозита на рецепцията, преди тренировката.
+            Може и без карта. Остави депозита на рецепцията, преди тренировката.
             Ако не искаш да идваш, не е нужно да правиш нищо.
           </Text>
 

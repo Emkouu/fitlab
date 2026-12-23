@@ -80,7 +80,7 @@ export function BookingConfirmation(props: BookingConfirmationProps) {
   } = props;
 
   const greeting = `Здравей, ${greetingName ?? "приятелю"}!`;
-  const preview = `Записан/а си! ${practiceName} — ${dateText} в ${timeText}`;
+  const preview = `Записан/а си! ${practiceName}, ${dateText} в ${timeText}`;
 
   return (
     <Html lang="bg">
@@ -149,25 +149,25 @@ export function BookingConfirmation(props: BookingConfirmationProps) {
               <ReceiptRow label="Референция" value={bookingReference} mono />
               <ReceiptRow label="Клиент" value={clientName} />
               <ReceiptRow label="Дата на транзакция" value={transactionDateText} />
-              <ReceiptRow label="Услуга" value={`${practiceName} — ${dateText}, ${timeText}`} />
+              <ReceiptRow label="Услуга" value={`${practiceName}, ${dateText}, ${timeText}`} />
               {props.childName && (
                 <ReceiptRow
                   label="Дете"
                   value={
                     props.childPickupText
-                      ? `${props.childName} — ${props.childPickupText}`
+                      ? `${props.childName}, ${props.childPickupText}`
                       : props.childName
                   }
                 />
               )}
               <ReceiptRow
                 label="Стойност на транзакцията"
-                value={`${depositText} (EUR) — депозит, ${depositStatusText}`}
+                value={`${depositText} (EUR), депозит: ${depositStatusText}`}
               />
               {cardMask && <ReceiptRow label="Карта" value={cardMask} mono />}
               <ReceiptRow
                 label="Цена на тренировката"
-                value={`${classPriceText} — заплаща се на място`}
+                value={`${classPriceText}, заплаща се на място`}
               />
               <ReceiptRow
                 label="Търговец"
@@ -176,7 +176,7 @@ export function BookingConfirmation(props: BookingConfirmationProps) {
               <ReceiptRow label="Интернет адрес" value={siteUrl.replace(/^https?:\/\//, "")} />
               <ReceiptRow label="Място на изпълнение" value={`${studioName}, ${studioAddress}`} />
               <Text style={{ fontSize: 11, color: MUTED, margin: "8px 0 0" }}>
-                Запази или отпечатай тази разписка — тя е доказателството ти за
+                Запази или отпечатай тази разписка. Тя е доказателството ти за
                 направената поръчка.{" "}
                 <Link href={receiptUrl} style={{ color: MAGENTA }}>
                   Версия за печат

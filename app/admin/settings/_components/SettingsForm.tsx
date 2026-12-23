@@ -238,7 +238,7 @@ export function SettingsForm({ initialData, canEdit }: SettingsFormProps) {
             <span className="text-[color:var(--brand-magenta)]">*</span>
           </label>
           <p className={helperClass}>
-            Крайна цена за едно посещение — показва се публично в графика, в
+            Крайна цена за едно посещение. Показва се публично в графика, в
             резервационната форма и в разписката. Отделни практики могат да имат
             своя цена (Админ → Практики).
           </p>

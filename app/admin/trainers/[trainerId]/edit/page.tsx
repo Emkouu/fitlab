@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: EditPageProps) {
   const trainer = await prisma.trainer.findUnique({ where: { id: trainerId } });
   return {
     title: trainer
-      ? `FitLab Varna — Редактиране на ${trainer.name}`
-      : "FitLab Varna — Редактиране на треньор",
+      ? `FitLab Varna | Редактиране на ${trainer.name}`
+      : "FitLab Varna | Редактиране на треньор",
   };
 }
 

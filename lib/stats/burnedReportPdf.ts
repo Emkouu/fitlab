@@ -31,7 +31,7 @@ const ORIGIN_LABEL: Record<BurnOriginKey, string> = {
 
 /** The subtitle line for a report narrowed to one register key. */
 const FILTER_LABEL: Record<BurnOriginFilter, string> = {
-  card: "само депозити, платени с карта (по банка — виртуален ПОС)",
+  card: "само депозити, платени с карта (по банка, през виртуален ПОС)",
   cash: "само депозити, платени в брой",
 };
 
@@ -207,7 +207,7 @@ export async function renderBurnedReportPdf(
   if (report.byOrigin.unknown.count > 0) {
     content.push({
       text:
-        "„Неизвестен произход“ — депозит, записан преди системата да пази начина на плащане. " +
+        "„Неизвестен произход“ е депозит, записан преди системата да пази начина на плащане. " +
         "Начинът трябва да се сверява с клиентския профил.",
       style: "muted",
       margin: [0, 10, 0, 0],
@@ -218,7 +218,7 @@ export async function renderBurnedReportPdf(
     pageSize: "A4",
     pageMargins: [36, 40, 36, 44],
     info: {
-      title: `Усвоени депозити — ${monthLabel}${origin === "card" ? " — с карта" : origin === "cash" ? " — в брой" : ""}`,
+      title: `Усвоени депозити: ${monthLabel}${origin === "card" ? ", с карта" : origin === "cash" ? ", в брой" : ""}`,
       author: COMPANY.legalName,
     },
     defaultStyle: { font: "Roboto", fontSize: 9, color: INK, lineHeight: 1.15 },

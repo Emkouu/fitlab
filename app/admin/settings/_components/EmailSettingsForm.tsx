@@ -89,8 +89,8 @@ export function EmailSettingsForm({
       {/* ─── Where mail goes ──────────────────────────────────────────── */}
       <div className="rounded-xl bg-[color:var(--brand-pink-soft)]/50 px-4 py-3 text-xs leading-relaxed text-[color:var(--brand-purple)]/80">
         <p>
-          Всички наши имейли — потвърждения, напомняния към клиентите и към
-          треньорите, известия за резервации и плащания към екипа — излизат през{" "}
+          Всички наши имейли (потвърждения, напомняния към клиентите и към
+          треньорите, известия за резервации и плащания към екипа) излизат през{" "}
           <strong className="text-[color:var(--brand-magenta)]">Resend</strong>.
         </p>
         <p className="mt-1.5">
@@ -116,7 +116,7 @@ export function EmailSettingsForm({
       {activeTransport === "none" && (
         <p className="rounded-xl bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-700">
           На сървъра липсва <code>RESEND_API_KEY</code>. Докато е така, нашите
-          имейли не се изпращат — добави променливата и рестартирай
+          имейли не се изпращат. Добави променливата и рестартирай
           приложението.
         </p>
       )}
@@ -213,7 +213,7 @@ export function EmailSettingsForm({
       <div className="rounded-xl border border-dashed border-[color:var(--brand-purple)]/20 px-4 py-4">
         <p className={labelClass}>Изпрати тестов имейл</p>
         <p className={helperClass}>
-          Праща се през Resend с изпращача, който е запазен — така се вижда
+          Праща се през Resend с изпращача, който е запазен. Така се вижда
           веднага, ако адресът не е потвърден.
         </p>
         <div className="mt-2 flex gap-2">

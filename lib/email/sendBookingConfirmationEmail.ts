@@ -68,7 +68,7 @@ export async function sendBookingConfirmationEmail(
   const dateText = formatSofiaDay(cls.startAt);
   const timeText = formatSofiaTime(cls.startAt);
   const trainersText =
-    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "—";
+    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "-";
 
   const accountUrl =
     (process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "http://localhost:3000") +
@@ -118,7 +118,7 @@ export async function sendBookingConfirmationEmail(
 
   const sent = await deliverEmail({
     to: email,
-    subject: `Записан/а си! ${cls.practice.name} — ${dateText} в ${timeText}`,
+    subject: `Записан/а си! ${cls.practice.name}, ${dateText} в ${timeText}`,
     react: reactNode,
     tag: "booking-confirmation",
   });

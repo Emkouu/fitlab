@@ -47,7 +47,7 @@ export async function notifyWaitlist(scheduledClassId: string): Promise<void> {
   const dateText = formatSofiaDay(cls.startAt);
   const timeText = formatSofiaTime(cls.startAt);
   const trainersText =
-    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "—";
+    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "-";
   const message = `Освободи се място за ${cls.practice.name} на ${dateText} в ${timeText}!`;
 
   for (const entry of waiting) {
