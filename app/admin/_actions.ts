@@ -18,6 +18,7 @@ import {
 } from "@/lib/generated/prisma/enums";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { getAdminUser } from "@/lib/auth/getAdminUser";
+import { sendBookingConfirmationEmail } from "@/lib/email/sendBookingConfirmationEmail";
 import { deliverEmail } from "@/lib/email/deliver";
 import { EMAIL_SETTINGS_ID } from "@/lib/email/settings";
 import { formatSofiaDateTime } from "@/lib/format";
@@ -1542,7 +1543,7 @@ export async function adminAddBookingToClassAction(input: {
 
   const cls = await prisma.scheduledClass.findUnique({
     where: { id: input.classId },
-    select: { id: true, cancelledAt: true },
+    select: { id: true, startAt: true, cancelledAt: true },
   });
   if (!cls) return { ok: false, message: "Класът не е намерен." };
   if (cls.cancelledAt) return { ok: false, message: "Класът е отменен." };
@@ -1592,8 +1593,15 @@ export async function adminAddBookingToClassAction(input: {
   console.log(
     `[admin-audit] adminAddBooking by=${staff.id} class=${input.classId} user=${input.userId}`,
   );
-  // Email the trainer(s) of this class about the new booking. Best-effort.
   if (newBookingId) {
+    // Staff also record walk-ins retroactively. Only confirm upcoming classes.
+    if (cls.startAt.getTime() > Date.now()) {
+      try {
+        await sendBookingConfirmationEmail(newBookingId);
+      } catch (err) {
+        console.error("[adminAddBooking] client confirmation failed", err);
+      }
+    }
     try {
       await notifyTrainersNewBooking(newBookingId);
     } catch (err) {
