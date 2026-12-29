@@ -26,7 +26,7 @@ export type DeliverResult = {
  * Resend.
  *
  * Booking confirmations, class reminders to clients and to trainers, the
- * unfinished-deposit nudge, „освободи се място", the new-booking and
+ * unfinished-deposit nudge, „освободи се място", booking alerts to trainers and
  * card-payment notifications to admins: they all come through this one door, so
  * there is exactly one provider to watch and one place where a failure is
  * logged.

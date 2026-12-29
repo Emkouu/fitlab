@@ -353,7 +353,7 @@ export async function bookClassAction(input: {
   // 5. Balance / on-site path — send confirmation email now (the card path
   //    waits for the bank's result to flip to `paid` before notifying).
   await sendBookingConfirmationEmail(r.booking.id);
-  // Ping the admins about the new booking (in-app bell + email). Fires for
+  // Ping the admins about the new booking (in-app bell only). Fires for
   // both deposit (balance) and on-site bookings — the two client paths that
   // confirm immediately. Best-effort; never blocks or fails the booking.
   if (

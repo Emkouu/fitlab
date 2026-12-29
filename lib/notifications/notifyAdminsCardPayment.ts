@@ -17,7 +17,7 @@ import {
  * confirmed in `settleEcommPaymentForBooking`, which is where this belongs, so
  * an admin never hears about a payment the bank refused.
  *
- * Two channels, like `notifyAdminsNewBooking`: an in-app Notification row per
+ * Two channels: an in-app Notification row per
  * admin (the schedule bell) and one email to all admin addresses. Both are
  * best-effort — a flaky mailer must never roll back a settled payment.
  *

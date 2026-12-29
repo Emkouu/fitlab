@@ -1,8 +1,6 @@
 import { prisma } from "@/lib/db";
 import { Role, NotificationType } from "@/lib/generated/prisma/enums";
-import { deliverEmail } from "@/lib/email/deliver";
 import { formatSofiaDay, formatSofiaTime } from "@/lib/format";
-
 
 /** UI payment methods → human label for the admin message (all are on-site). */
 const METHOD_LABEL: Record<string, string> = {
@@ -12,16 +10,8 @@ const METHOD_LABEL: Record<string, string> = {
 };
 
 /**
- * Notify every admin / super_admin that a new (on-site) booking was made.
- *
- * Two channels (per product decision): an in-app Notification row per admin
- * (surfaces in the schedule bell) AND a single Resend email to all admin
- * addresses. Both are best-effort — failures are logged, never thrown, so a
- * flaky mailer can't roll back or fail the booking that already succeeded.
- *
- * `method` is the UI-level choice (cash | subscription | multisport). It is
- * NOT persisted on the booking (all three map to `onsite_deposit`); we only
- * thread it here so staff know how the client intends to pay at the desk.
+ * Keep the admin bell for on-site and balance bookings. Only
+ * notifyTrainersNewBooking sends the staff email for a new reservation.
  */
 export async function notifyAdminsNewBooking(
   bookingId: string,
@@ -34,7 +24,6 @@ export async function notifyAdminsNewBooking(
       scheduledClass: {
         include: {
           practice: { select: { name: true } },
-          trainers: { orderBy: { name: "asc" }, select: { name: true } },
         },
       },
     },
@@ -65,11 +54,9 @@ export async function notifyAdminsNewBooking(
 
   const admins = await prisma.user.findMany({
     where: { role: { in: [Role.admin, Role.super_admin] } },
-    select: { id: true, email: true },
+    select: { id: true },
   });
-  if (admins.length === 0) return;
 
-  // ── Channel 1: in-app bell ──────────────────────────────────────────────
   for (const admin of admins) {
     try {
       await prisma.notification.create({
@@ -88,32 +75,4 @@ export async function notifyAdminsNewBooking(
       });
     }
   }
-
-  // ── Channel 2: email to the studio ──────────────────────────────────────
-  const recipients = admins
-    .map((a) => a.email)
-    .filter((e): e is string => Boolean(e));
-  if (recipients.length === 0) return;
-  const trainersText =
-    cls.trainers.length > 0 ? cls.trainers.map((t) => t.name).join(" & ") : "-";
-  const contact = booking.user.phone ?? booking.user.email ?? "-";
-  const html = `
-    <div style="font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#2a0e2e">
-      <h2 style="margin:0 0 12px;color:#c2158a">Нова резервация</h2>
-      <table style="border-collapse:collapse;font-size:14px">
-        <tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">Клиент</td><td><strong>${who}</strong></td></tr>
-        <tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">Контакт</td><td>${contact}</td></tr>
-        <tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">Тренировка</td><td>${cls.practice.name}</td></tr>
-        <tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">Треньор</td><td>${trainersText}</td></tr>
-        <tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">Дата</td><td>${dateText} в ${timeText} ч.</td></tr>
-        <tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">Плащане</td><td><strong>${methodLabel}</strong></td></tr>
-      </table>
-    </div>`;
-
-  await deliverEmail({
-    to: recipients,
-    subject: `Нова резервация: ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
-    html,
-    tag: "notifyAdminsNewBooking",
-  });
 }
