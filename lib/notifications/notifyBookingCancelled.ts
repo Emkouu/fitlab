@@ -14,8 +14,8 @@ const STUDIO_ADDRESS = "ул. Патриарх Евтимий 7а, Варна";
  * Channels:
  *   - Client: always. In-app `booking_cancelled` + email (confirms the cancel
  *     and whether the deposit was returned).
- *   - Admins: only when the CLIENT initiated (`byAdmin=false`) so staff learn
- *     about the freed spot. When an admin cancelled, they already know.
+ *   - Client-initiated cancellations also trigger the admin bell and an
+ *     email only to the assigned trainers.
  *
  * Best-effort — every channel is wrapped so a flaky mailer or a missing email
  * can never undo the already-committed cancellation/refund.
@@ -30,6 +30,7 @@ export async function notifyBookingCancelled(
       user: { select: { id: true, email: true, fullName: true, phone: true } },
       scheduledClass: {
         include: {
+          trainers: { select: { user: { select: { email: true } } } },
           practice: { select: { name: true } },
           studio: { select: { name: true, phone: true } },
         },
@@ -105,9 +106,8 @@ export async function notifyBookingCancelled(
 
   const admins = await prisma.user.findMany({
     where: { role: { in: [Role.admin, Role.super_admin] } },
-    select: { id: true, email: true },
+    select: { id: true },
   });
-  if (admins.length === 0) return;
 
   const adminMsg = `${who} отмени резервация за ${cls.practice.name} на ${dateText} в ${timeText} ч. ${depositLine}`;
 
@@ -131,11 +131,13 @@ export async function notifyBookingCancelled(
     }
   }
 
-  /* ── Admins: email ── */
-  const recipients = admins
-    .map((a) => a.email)
-    .filter((e): e is string => Boolean(e));
-  if (recipients.length === 0) return;
+  // Keep trainer addresses private and avoid a second copy for the client.
+  const recipients = new Set<string>();
+  for (const trainer of cls.trainers) {
+    const email = trainer.user?.email;
+    if (email && email !== booking.user.email) recipients.add(email);
+  }
+  if (!recipients.size) return;
 
   const contact = booking.user.phone ?? booking.user.email ?? "-";
   const html = `
@@ -149,10 +151,12 @@ export async function notifyBookingCancelled(
         <tr><td style="padding:2px 12px 2px 0;color:#7b2d8e">Депозит</td><td>${depositLine}</td></tr>
       </table>
     </div>`;
-  await deliverEmail({
-    to: recipients,
-    subject: `Отменена резервация: ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
-    html,
-    tag: "notifyBookingCancelled",
-  });
+  for (const to of recipients) {
+    await deliverEmail({
+      to,
+      subject: `Отменена резервация: ${cls.practice.name} (${dateText}, ${timeText} ч.)`,
+      html,
+      tag: "notifyBookingCancelled",
+    });
+  }
 }
